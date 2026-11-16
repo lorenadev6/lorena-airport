@@ -6,9 +6,29 @@ const traducciones = {
         intro: "Eine kreative Reise durch Code, Teamarbeit und menschenzentrierte Technologie.", hint: "ISOMETRIC TERMINAL \u00b7 FLUG AUSW\u00c4HLEN UND KAMERA BEWEGEN",
         departures: "DEPARTURES", prompt: "FLUG AUSW\u00c4HLEN", labels: { about: "\u00dcBER MICH", skills: "KENNTNISSE", projects: "PROJEKTE", contact: "KONTAKT" },
         terminal: "LORENA AIRPORT \u00b7 TERMINAL 01", status: "ALL GATES OPEN", selected: "ZIEL AUSGEW\u00c4HLT", back: "\u2190 ZUR\u00dcCK ZU DEN ABFL\u00dcGEN", close: "Infofenster schlie\u00dfen", footer: "LORENA AIRPORT \u00b7 BOARDING INFORMATION",
-        facts: { name: "Name", role: "Rolle", based: "Standort", languages: "Sprachen", roleValue: "Junior Webentwicklerin", basedValue: "Stuttgart, Deutschland", languageList: ["Spanisch", "Deutsch", "Englisch", "Franz\u00f6sisch"] },
+        facts: { name: "Name", role: "Rolle", based: "Standort", roleValue: "Junior Webentwicklerin", basedValue: "Stuttgart, Deutschland" },
+        about: {
+            title: "Hallo! Ich bin Lorena", subtitle: "Von der fr\u00fchkindlichen Bildung zur Webentwicklung: Ich verbinde zwei meiner gro\u00dfen Leidenschaften \u2013 Menschen und Technologie.",
+            description: "Ich hei\u00dfe Lorena Cazorla Mostazo. Ich wurde in M\u00e1laga geboren und bin in V\u00e9lez-M\u00e1laga an der Costa del Sol aufgewachsen, wo ich bis zu meinem 24. Lebensjahr gelebt habe. Schon fr\u00fch interessierte ich mich sowohl f\u00fcr das Unterrichten als auch f\u00fcr Informatik. Nach meinem Studium und mehreren Jahren in der fr\u00fchkindlichen Bildung zog ich 2020 nach Stuttgart. Heute verbinde ich diese Erfahrungen mit meinem Weg in die Webentwicklung und interessiere mich f\u00fcr Frontend und Backend.",
+            quote: "Ich glaube, dass Technologie ihren gr\u00f6\u00dften Wert entfaltet, wenn sie f\u00fcr Menschen gestaltet wird.", timelineTitle: "Mein Weg", timelineLabel: "MEINE ROUTE",
+            timeline: [
+                { year: "2014\u20132018", title: "Universidad de M\u00e1laga", summary: "Studium der fr\u00fchkindlichen Bildung", detail: "Hier begann meine Hochschulausbildung und ich entwickelte meine p\u00e4dagogische Berufung weiter." },
+                { year: "2020", title: "Von M\u00e1laga nach Stuttgart", summary: "Ein Neuanfang in Deutschland", detail: "Mit 24 zog ich nach Deutschland und begann ein neues Kapitel in einem anderen Land, einer anderen Sprache und Kultur." },
+                { year: "2021", title: "Masterstudium an der UNIR", summary: "P\u00e4dagogische Technologie und digitale Kompetenz", detail: "Ich begann den Master in Educational Technology and Digital Competence an der Universidad Internacional de La Rioja (UNIR) und verband Bildung mit digitalen M\u00f6glichkeiten." },
+                { year: "JULI 2023", title: "Gruppenleitung", summary: "Koordination in einer Kita in Stuttgart", detail: "Seit Juli 2023 koordiniere ich eine Gruppe und bringe dabei Organisation, Kommunikation und Zusammenarbeit ins Team ein." },
+                { year: "OKTOBER 2023", title: "Web Application Development", summary: "Beginn meines DAW-Studiums", detail: "Ich begann mein Studium der Web Application Development (DAW), um Programmierung und Anwendungsentwicklung systematisch zu vertiefen." },
+                { year: "HEUTE", title: "Junior Web Developer", summary: "Mein Weg in die Webentwicklung", detail: "Ich entwickle pers\u00f6nliche und akademische Projekte, baue meine technischen Kenntnisse aus und bereite mich auf den Berufseinstieg in der Webentwicklung vor." }
+            ],
+            contributionsTitle: "Was ich einbringe", contributions: [
+                { title: "Kreativit\u00e4t", description: "Die p\u00e4dagogische Arbeit hat mich gelehrt, kreative L\u00f6sungen zu finden und mich auf unterschiedliche Situationen einzustellen." },
+                { title: "Teamarbeit", description: "Ich kenne kollaborative Arbeitsumgebungen und habe Verantwortung f\u00fcr die Koordination im Team\u00fcbernommen." },
+                { title: "Probleml\u00f6sung", description: "Ich bin es gewohnt, Situationen zu analysieren, Entscheidungen zu treffen und praktische L\u00f6sungen zu suchen." },
+                { title: "Technologie f\u00fcr Menschen", description: "P\u00e4dagogik und Technologie helfen mir, Barrierefreiheit, Klarheit und die Bed\u00fcrfnisse der Nutzerinnen und Nutzer mitzudenken." }
+            ],
+            languagesTitle: "Sprachen", languages: [{ name: "Spanisch", level: "Muttersprache" }, { name: "Deutsch", level: "B2 \u00b7 TELC" }, { name: "Englisch", level: "B2" }, { name: "Franz\u00f6sisch", level: "B2 \u00b7 Alliance Fran\u00e7aise" }]
+        },
         destinations: {
-            about: { title: "Hallo, ich bin Lorena!", subtitle: "Von der P\u00e4dagogik zur Webentwicklung.", description: "Ich bin Lorena Cazorla Mostazo, Junior Webentwicklerin mit einem Hintergrund in der fr\u00fchkindlichen Bildung. Nach mehreren Jahren in der P\u00e4dagogik habe ich mich entschieden, meine Leidenschaft f\u00fcr Technologie und digitale Entwicklung zu entdecken.\n\nIch entwickle gern intuitive, barrierearme und visuell ansprechende Web-Erlebnisse. Meine Erfahrung in der P\u00e4dagogik hat meine Kreativit\u00e4t, Kommunikation, Probleml\u00f6sung und Teamarbeit gepr\u00e4gt \u2013 F\u00e4higkeiten, die ich heute in die Webentwicklung einbringe." },
+            about: { title: "ABOUT ME", description: "Mein Weg von der fr\u00fchkindlichen Bildung zur Webentwicklung." },
             skills: { title: "KENNTNISSE", description: "Ein\u00a0\u00dcberblick\u00a0\u00fcber\u00a0meine\u00a0technischen\u00a0F\u00e4higkeiten\u00a0und\u00a0Werkzeuge." },
             projects: { title: "PROJEKTE", description: "Ausgew\u00e4hlte digitale Produkte und interaktive Arbeiten." },
             contact: { title: "KONTAKT", description: "Lass uns\u00a0\u00fcber\u00a0eine gemeinsame Idee sprechen." }
@@ -19,9 +39,29 @@ const traducciones = {
         intro: "A creative journey through code, collaboration and human-centred technology.", hint: "ISOMETRIC TERMINAL \u00b7 SELECT A DESTINATION TO MOVE THE CAMERA",
         departures: "DEPARTURES", prompt: "CHOOSE A FLIGHT", labels: { about: "ABOUT ME", skills: "SKILLS", projects: "PROJECTS", contact: "CONTACT" },
         terminal: "LORENA AIRPORT \u00b7 TERMINAL 01", status: "ALL GATES OPEN", selected: "DESTINATION SELECTED", back: "\u2190 BACK TO DEPARTURES", close: "Close information window", footer: "LORENA AIRPORT \u00b7 BOARDING INFORMATION",
-        facts: { name: "Name", role: "Role", based: "Based in", languages: "Languages", roleValue: "Junior Web Developer", basedValue: "Stuttgart, Germany", languageList: ["Spanish", "German", "English", "French"] },
+        facts: { name: "Name", role: "Role", based: "Based in", roleValue: "Junior Web Developer", basedValue: "Stuttgart, Germany" },
+        about: {
+            title: "Hi! I'm Lorena", subtitle: "From early childhood education to web development, bringing together two of my passions: people and technology.",
+            description: "I'm Lorena Cazorla Mostazo. I was born in M\u00e1laga and grew up in V\u00e9lez-M\u00e1laga on the Costa del Sol, where I lived until I was 24. From an early age, I was drawn to both teaching and computers. After studying and working in early childhood education, I moved to Stuttgart in 2020. Today, I'm bringing those experiences into my journey towards web development, with an interest in both frontend and backend.",
+            quote: "I believe technology is at its best when it is designed with people in mind.", timelineTitle: "My journey", timelineLabel: "CAREER ROUTE",
+            timeline: [
+                { year: "2014\u20132018", title: "Universidad de M\u00e1laga", summary: "Early Childhood Education", detail: "I began my university education here and deepened my commitment to teaching and learning." },
+                { year: "2020", title: "From M\u00e1laga to Stuttgart", summary: "A new chapter in Germany", detail: "At 24, I moved to Germany and started a new chapter in a different country, language and culture." },
+                { year: "2021", title: "Master's at UNIR", summary: "Educational Technology and Digital Competence", detail: "I began the Master's in Educational Technology and Digital Competence at Universidad Internacional de La Rioja (UNIR), connecting education with digital possibilities." },
+                { year: "JULY 2023", title: "Gruppenleitung", summary: "Group coordinator at a Stuttgart nursery", detail: "Since July 2023, I have coordinated a group, taking on responsibilities in organisation, communication and teamwork." },
+                { year: "OCTOBER 2023", title: "Web Application Development", summary: "Started my DAW studies", detail: "I began studying Web Application Development (DAW) to build a deeper foundation in programming and application development." },
+                { year: "TODAY", title: "Junior Web Developer", summary: "Building my path into web development", detail: "I work on personal and academic projects, continue growing my technical skills and prepare to begin my professional career in web development." }
+            ],
+            contributionsTitle: "What I bring", contributions: [
+                { title: "Creativity", description: "My education experience taught me to look for creative solutions and adapt to different situations." },
+                { title: "Teamwork", description: "I have worked collaboratively and taken on coordination responsibilities." },
+                { title: "Problem-solving", description: "I'm used to analysing situations, making decisions and finding practical solutions." },
+                { title: "People-centred technology", description: "My background in education and technology helps me value accessibility, clarity and users' needs." }
+            ],
+            languagesTitle: "Languages", languages: [{ name: "Spanish", level: "Native" }, { name: "German", level: "B2 \u00b7 TELC" }, { name: "English", level: "B2" }, { name: "French", level: "B2 \u00b7 Alliance Fran\u00e7aise" }]
+        },
         destinations: {
-            about: { title: "Hello, I'm Lorena!", subtitle: "From education to web development.", description: "I'm Lorena Cazorla Mostazo, a junior web developer with a background in early childhood education. After several years working in education, I decided to explore my passion for technology and digital development.\n\nI enjoy creating intuitive, accessible and visually engaging web experiences. My background in education has helped me develop creativity, communication, problem-solving and teamwork skills, which I now bring into web development." },
+            about: { title: "ABOUT ME", description: "My journey from early childhood education to web development." },
             skills: { title: "SKILLS", description: "A look at my technical skills and favourite tools." },
             projects: { title: "PROJECTS", description: "Selected digital products and interactive work." },
             contact: { title: "CONTACT", description: "Let\u2019s talk about building something together." }
@@ -32,9 +72,29 @@ const traducciones = {
         intro: "Un viaje creativo entre c\u00f3digo, colaboraci\u00f3n y tecnolog\u00eda centrada en las personas.", hint: "TERMINAL ISOM\u00c9RICA \u00b7 ELIGE UN DESTINO PARA MOVER LA C\u00c1MARA",
         departures: "SALIDAS", prompt: "ELIGE DESTINO", labels: { about: "SOBRE M\u00cd", skills: "HABILIDADES", projects: "PROYECTOS", contact: "CONTACTO" },
         terminal: "LORENA AIRPORT \u00b7 TERMINAL 01", status: "TODAS LAS PUERTAS ABIERTAS", selected: "DESTINO SELECCIONADO", back: "\u2190 VOLVER A SALIDAS", close: "Cerrar ventana informativa", footer: "LORENA AIRPORT \u00b7 INFORMACI\u00d3N DE EMBARQUE",
-        facts: { name: "Nombre", role: "Perfil", based: "Ubicaci\u00f3n", languages: "Idiomas", roleValue: "Desarrolladora web junior", basedValue: "Stuttgart, Alemania", languageList: ["Espa\u00f1ol", "Alem\u00e1n", "Ingl\u00e9s", "Franc\u00e9s"] },
+        facts: { name: "Nombre", role: "Perfil", based: "Ubicaci\u00f3n", roleValue: "Desarrolladora web junior", basedValue: "Stuttgart, Alemania" },
+        about: {
+            title: "\u00a1Hola! Soy Lorena", subtitle: "De la educaci\u00f3n infantil al desarrollo web, uniendo dos de mis grandes pasiones: las personas y la tecnolog\u00eda.",
+            description: "Me llamo Lorena Cazorla Mostazo. Nac\u00ed en M\u00e1laga y crec\u00ed en V\u00e9lez-M\u00e1laga, en la Costa del Sol, donde viv\u00ed hasta los 24 a\u00f1os. Desde peque\u00f1a me interesaron tanto la ense\u00f1anza como la inform\u00e1tica. Despu\u00e9s de formarme y trabajar en educaci\u00f3n infantil, en 2020 me mud\u00e9 a Stuttgart. Hoy uno esas experiencias con mi camino hacia el desarrollo web, con inter\u00e9s tanto en frontend como en backend.",
+            quote: "Creo que la tecnolog\u00eda tiene su mayor valor cuando se dise\u00f1a pensando en las personas.", timelineTitle: "Mi trayectoria", timelineLabel: "MI RUTA PROFESIONAL",
+            timeline: [
+                { year: "2014\u20132018", title: "Universidad de M\u00e1laga", summary: "Educaci\u00f3n Infantil", detail: "Aqu\u00ed inici\u00e9 mi formaci\u00f3n universitaria y desarroll\u00e9 mi vocaci\u00f3n educativa." },
+                { year: "2020", title: "De M\u00e1laga a Stuttgart", summary: "Una nueva etapa en Alemania", detail: "A los 24 a\u00f1os me mud\u00e9 a Alemania para empezar una nueva etapa en otro pa\u00eds, idioma y cultura." },
+                { year: "2021", title: "M\u00e1ster en UNIR", summary: "Tecnolog\u00eda Educativa y Competencia Digital", detail: "Comenc\u00e9 el M\u00e1ster en Tecnolog\u00eda Educativa y Competencia Digital en la Universidad Internacional de La Rioja (UNIR), conectando educaci\u00f3n y posibilidades digitales." },
+                { year: "JULIO 2023", title: "Gruppenleitung", summary: "Coordinadora de grupo en Stuttgart", detail: "Desde julio de 2023 coordino un grupo en una escuela infantil, con responsabilidades de organizaci\u00f3n, comunicaci\u00f3n y trabajo en equipo." },
+                { year: "OCTUBRE 2023", title: "Desarrollo de Aplicaciones Web", summary: "Inicio de mis estudios de DAW", detail: "Empec\u00e9 mis estudios de Desarrollo de Aplicaciones Web (DAW) para profundizar en programaci\u00f3n y desarrollo de aplicaciones." },
+                { year: "ACTUALIDAD", title: "Junior Web Developer", summary: "Construyendo mi camino en desarrollo web", detail: "Desarrollo proyectos personales y acad\u00e9micos, ampl\u00edo mis conocimientos t\u00e9cnicos y sigo prepar\u00e1ndome para trabajar profesionalmente en desarrollo web." }
+            ],
+            contributionsTitle: "Lo que aporto", contributions: [
+                { title: "Creatividad", description: "Mi experiencia educativa me ha ense\u00f1ado a buscar soluciones creativas y adaptarme a diferentes situaciones." },
+                { title: "Trabajo en equipo", description: "He trabajado en entornos colaborativos y asumido responsabilidades de coordinaci\u00f3n." },
+                { title: "Resoluci\u00f3n de problemas", description: "Estoy acostumbrada a analizar situaciones, tomar decisiones y buscar soluciones pr\u00e1cticas." },
+                { title: "Tecnolog\u00eda centrada en las personas", description: "Mi formaci\u00f3n en educaci\u00f3n y tecnolog\u00eda me ayuda a valorar la accesibilidad, la claridad y las necesidades de quienes usan cada producto." }
+            ],
+            languagesTitle: "Idiomas", languages: [{ name: "Espa\u00f1ol", level: "Nativo" }, { name: "Alem\u00e1n", level: "B2 \u00b7 TELC" }, { name: "Ingl\u00e9s", level: "B2" }, { name: "Franc\u00e9s", level: "B2 \u00b7 Alliance Fran\u00e7aise" }]
+        },
         destinations: {
-            about: { title: "\u00a1Hola, soy Lorena!", subtitle: "De la educaci\u00f3n al desarrollo web.", description: "Soy Lorena Cazorla Mostazo, desarrolladora web junior con formaci\u00f3n y experiencia en educaci\u00f3n infantil. Despu\u00e9s de varios a\u00f1os trabajando en educaci\u00f3n, decid\u00ed explorar mi pasi\u00f3n por la tecnolog\u00eda y el desarrollo digital.\n\nDisfruto creando experiencias web intuitivas, accesibles y visualmente atractivas. Mi experiencia en educaci\u00f3n me ha ayudado a desarrollar creatividad, comunicaci\u00f3n, resoluci\u00f3n de problemas y trabajo en equipo, habilidades que ahora aporto al desarrollo web." },
+            about: { title: "SOBRE M\u00cd", description: "Mi camino desde la educaci\u00f3n infantil hacia el desarrollo web." },
             skills: { title: "HABILIDADES", description: "Un resumen de mis habilidades t\u00e9cnicas y herramientas." },
             projects: { title: "PROYECTOS", description: "Una selecci\u00f3n de productos digitales y trabajos interactivos." },
             contact: { title: "CONTACTO", description: "Hablemos de una idea que podamos construir juntas." }
@@ -1062,6 +1122,7 @@ const subtitulo = document.getElementById("subtitulo-destino");
 const descripcion = document.getElementById("descripcion-destino");
 const botonVolver = document.getElementById("volver");
 const botonCerrar = document.getElementById("cerrar-informacion");
+const panelDeparturesHTML = document.getElementById("departures");
 const botonesDestino = document.querySelectorAll("[data-destino]");
 const botonesIdioma = document.querySelectorAll("[data-idioma]");
 const panelDetallesAbout = document.getElementById("about-details");
@@ -1069,32 +1130,102 @@ let idiomaActual = "de";
 let destinoSeleccionado = null;
 let focoAnterior = null;
 let temporizadorCierre = null;
+let etapaSeleccionada = 0;
+
+function actualizarAbout(copy) {
+    const about = copy.about;
+    document.getElementById("about-quote").textContent = about.quote;
+    document.getElementById("about-timeline-heading").textContent = about.timelineTitle;
+    document.getElementById("about-timeline-label").textContent = about.timelineLabel;
+    document.getElementById("about-contributions-heading").textContent = about.contributionsTitle;
+    document.getElementById("about-languages-heading").textContent = about.languagesTitle;
+
+    const timeline = document.getElementById("about-timeline");
+    timeline.setAttribute("aria-label", about.timelineTitle);
+    timeline.replaceChildren(...about.timeline.map((stage, index) => {
+        const item = document.createElement("li");
+        item.className = "timeline-item";
+        item.classList.toggle("is-selected", etapaSeleccionada === index);
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "timeline-trigger";
+        trigger.setAttribute("aria-expanded", String(etapaSeleccionada === index));
+        trigger.setAttribute("aria-controls", `about-stage-detail-${index}`);
+        if (etapaSeleccionada === index) {
+            trigger.classList.add("is-selected");
+            trigger.setAttribute("aria-current", "step");
+        }
+        const year = document.createElement("span");
+        year.className = "timeline-year";
+        year.textContent = stage.year;
+        const title = document.createElement("strong");
+        title.className = "timeline-event-title";
+        title.textContent = stage.title;
+        const summary = document.createElement("span");
+        summary.className = "timeline-summary";
+        summary.textContent = stage.summary;
+        const indicator = document.createElement("span");
+        indicator.className = "timeline-indicator";
+        indicator.setAttribute("aria-hidden", "true");
+        indicator.textContent = etapaSeleccionada === index ? "-" : "+";
+        trigger.append(year, title, summary, indicator);
+
+        const detail = document.createElement("div");
+        detail.className = "timeline-detail";
+        detail.id = `about-stage-detail-${index}`;
+        detail.hidden = etapaSeleccionada !== index;
+        const detailText = document.createElement("p");
+        detailText.textContent = stage.detail;
+        detail.append(detailText);
+        item.append(trigger, detail);
+        return item;
+    }));
+
+    const contributions = document.getElementById("about-contributions");
+    contributions.replaceChildren(...about.contributions.map((contribution, index) => {
+        const card = document.createElement("article");
+        card.className = "contribution-card";
+        card.dataset.accent = String(index + 1);
+        const heading = document.createElement("h4");
+        heading.textContent = contribution.title;
+        const text = document.createElement("p");
+        text.textContent = contribution.description;
+        card.append(heading, text);
+        return card;
+    }));
+
+    const languages = document.getElementById("about-languages");
+    languages.replaceChildren(...about.languages.map((language) => {
+        const badge = document.createElement("div");
+        badge.className = "language-badge";
+        const name = document.createElement("strong");
+        name.textContent = language.name;
+        const level = document.createElement("span");
+        level.textContent = language.level;
+        badge.append(name, level);
+        return badge;
+    }));
+}
 
 function actualizarContenidoDestino() {
     if (!destinoSeleccionado) return;
     const copy = traducciones[idiomaActual];
-    const destino = copy.destinations[destinoSeleccionado];
-    titulo.textContent = destino.title;
-    descripcion.textContent = destino.description;
-    subtitulo.textContent = destino.subtitle || "";
-    subtitulo.hidden = !destino.subtitle;
+    const contenido = destinoSeleccionado === "about" ? copy.about : copy.destinations[destinoSeleccionado];
+    titulo.textContent = contenido.title;
+    descripcion.textContent = contenido.description;
+    subtitulo.textContent = contenido.subtitle || "";
+    subtitulo.hidden = !contenido.subtitle;
     document.getElementById("info-flight-code").textContent = `LC-00${["about", "skills", "projects", "contact"].indexOf(destinoSeleccionado) + 1}`;
     document.getElementById("info-section-label").textContent = copy.labels[destinoSeleccionado];
     panelDetallesAbout.hidden = destinoSeleccionado !== "about";
     if (destinoSeleccionado === "about") {
-        const facts = copy.facts;
-        document.querySelector('[data-fact="name-label"]').textContent = facts.name;
-        document.querySelector('[data-fact="role-label"]').textContent = facts.role;
-        document.querySelector('[data-fact="based-label"]').textContent = facts.based;
-        document.querySelector('[data-fact="languages-label"]').textContent = facts.languages;
+        document.querySelector('[data-fact="name-label"]').textContent = copy.facts.name;
+        document.querySelector('[data-fact="role-label"]').textContent = copy.facts.role;
+        document.querySelector('[data-fact="based-label"]').textContent = copy.facts.based;
         document.querySelector('[data-fact="name"]').textContent = "Lorena Cazorla Mostazo";
-        document.querySelector('[data-fact="role"]').textContent = facts.roleValue;
-        document.querySelector('[data-fact="based"]').textContent = facts.basedValue;
-        document.getElementById("about-languages").replaceChildren(...facts.languageList.map((language) => {
-            const tag = document.createElement("span");
-            tag.textContent = language;
-            return tag;
-        }));
+        document.querySelector('[data-fact="role"]').textContent = copy.facts.roleValue;
+        document.querySelector('[data-fact="based"]').textContent = copy.facts.basedValue;
+        actualizarAbout(copy);
     }
 }
 
@@ -1137,6 +1268,7 @@ function mostrarDestino(destino) {
     informacion.hidden = false;
     informacion.classList.remove("is-closing");
     document.body.classList.add("has-destination");
+    panelDeparturesHTML.inert = true;
     botonesDestino.forEach((boton) => {
         if (boton.dataset.destino === destino) boton.setAttribute("aria-current", "true");
         else boton.removeAttribute("aria-current");
@@ -1150,6 +1282,7 @@ function cerrarDestino() {
     informacion.classList.add("is-closing");
     destinoSeleccionado = null;
     document.body.classList.remove("has-destination");
+    panelDeparturesHTML.inert = false;
     botonesDestino.forEach((boton) => boton.removeAttribute("aria-current"));
     moverCamara("inicio");
     temporizadorCierre = window.setTimeout(() => {
@@ -1168,6 +1301,29 @@ botonesIdioma.forEach((boton) => {
 });
 botonVolver.addEventListener("click", cerrarDestino);
 botonCerrar.addEventListener("click", cerrarDestino);
+
+document.getElementById("about-timeline").addEventListener("click", (evento) => {
+    const trigger = evento.target.closest(".timeline-trigger");
+    if (!trigger) return;
+    const stageIndex = [...document.querySelectorAll(".timeline-trigger")].indexOf(trigger);
+    etapaSeleccionada = etapaSeleccionada === stageIndex ? null : stageIndex;
+    actualizarAbout(traducciones[idiomaActual]);
+    document.querySelectorAll(".timeline-trigger")[stageIndex]?.focus({ preventScroll: true });
+});
+
+document.getElementById("about-timeline").addEventListener("keydown", (evento) => {
+    const triggers = [...document.querySelectorAll(".timeline-trigger")];
+    const currentIndex = triggers.indexOf(document.activeElement);
+    if (currentIndex < 0) return;
+    let nextIndex = currentIndex;
+    if (evento.key === "ArrowRight" || evento.key === "ArrowDown") nextIndex = (currentIndex + 1) % triggers.length;
+    else if (evento.key === "ArrowLeft" || evento.key === "ArrowUp") nextIndex = (currentIndex - 1 + triggers.length) % triggers.length;
+    else if (evento.key === "Home") nextIndex = 0;
+    else if (evento.key === "End") nextIndex = triggers.length - 1;
+    else return;
+    evento.preventDefault();
+    triggers[nextIndex].focus();
+});
 window.addEventListener("keydown", (evento) => {
     if (evento.key === "Escape" && destinoSeleccionado) cerrarDestino();
 });

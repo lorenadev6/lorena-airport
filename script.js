@@ -2,59 +2,41 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.m
 
 const traducciones = {
     de: {
-        welcome: "WELCOME ABOARD · LC / 2026",
-        headline: ["DEIN", "NÄCHSTES", "ZIEL:", "LORENA."],
-        intro: "Eine kreative Reise durch Code, Teamarbeit und menschenzentrierte Technologie.",
-        hint: "ISOMETRIC TERMINAL · FLUG AUSWÄHLEN UND KAMERA BEWEGEN",
-        departures: "DEPARTURES",
-        prompt: "FLUG AUSWÄHLEN",
-        labels: { about: "ÜBER MICH", skills: "KENNTNISSE", projects: "PROJEKTE", contact: "KONTAKT" },
-        terminal: "LORENA AIRPORT · TERMINAL 01",
-        status: "ALL GATES OPEN",
-        selected: "DESTINATION SELECTED",
-        back: "← BACK TO DEPARTURES",
+        welcome: "WELCOME ABOARD \u00b7 LC / 2026", headline: ["DEIN", "N\u00c4CHSTES", "ZIEL:", "LORENA."],
+        intro: "Eine kreative Reise durch Code, Teamarbeit und menschenzentrierte Technologie.", hint: "ISOMETRIC TERMINAL \u00b7 FLUG AUSW\u00c4HLEN UND KAMERA BEWEGEN",
+        departures: "DEPARTURES", prompt: "FLUG AUSW\u00c4HLEN", labels: { about: "\u00dcBER MICH", skills: "KENNTNISSE", projects: "PROJEKTE", contact: "KONTAKT" },
+        terminal: "LORENA AIRPORT \u00b7 TERMINAL 01", status: "ALL GATES OPEN", selected: "ZIEL AUSGEW\u00c4HLT", back: "\u2190 ZUR\u00dcCK ZU DEN ABFL\u00dcGEN", close: "Infofenster schlie\u00dfen", footer: "LORENA AIRPORT \u00b7 BOARDING INFORMATION",
+        facts: { name: "Name", role: "Rolle", based: "Standort", languages: "Sprachen", roleValue: "Junior Webentwicklerin", basedValue: "Stuttgart, Deutschland", languageList: ["Spanisch", "Deutsch", "Englisch", "Franz\u00f6sisch"] },
         destinations: {
-            about: { title: "ÜBER MICH", description: "Lerne meinen kreativen Weg und meine Arbeitsweise kennen." },
-            skills: { title: "KENNTNISSE", description: "Ein Überblick über meine technischen Fähigkeiten und Werkzeuge." },
-            projects: { title: "PROJEKTE", description: "Ausgewählte digitale Produkte und interaktive Arbeiten." },
-            contact: { title: "KONTAKT", description: "Lass uns über eine gemeinsame Idee sprechen." }
+            about: { title: "Hallo, ich bin Lorena!", subtitle: "Von der P\u00e4dagogik zur Webentwicklung.", description: "Ich bin Lorena Cazorla Mostazo, Junior Webentwicklerin mit einem Hintergrund in der fr\u00fchkindlichen Bildung. Nach mehreren Jahren in der P\u00e4dagogik habe ich mich entschieden, meine Leidenschaft f\u00fcr Technologie und digitale Entwicklung zu entdecken.\n\nIch entwickle gern intuitive, barrierearme und visuell ansprechende Web-Erlebnisse. Meine Erfahrung in der P\u00e4dagogik hat meine Kreativit\u00e4t, Kommunikation, Probleml\u00f6sung und Teamarbeit gepr\u00e4gt \u2013 F\u00e4higkeiten, die ich heute in die Webentwicklung einbringe." },
+            skills: { title: "KENNTNISSE", description: "Ein\u00a0\u00dcberblick\u00a0\u00fcber\u00a0meine\u00a0technischen\u00a0F\u00e4higkeiten\u00a0und\u00a0Werkzeuge." },
+            projects: { title: "PROJEKTE", description: "Ausgew\u00e4hlte digitale Produkte und interaktive Arbeiten." },
+            contact: { title: "KONTAKT", description: "Lass uns\u00a0\u00fcber\u00a0eine gemeinsame Idee sprechen." }
         }
     },
     en: {
-        welcome: "WELCOME ABOARD · LC / 2026",
-        headline: ["YOUR NEXT", "DESTINATION:", "", "LORENA."],
-        intro: "A creative journey through code, collaboration and human-centred technology.",
-        hint: "ISOMETRIC TERMINAL · SELECT A DESTINATION TO MOVE THE CAMERA",
-        departures: "DEPARTURES",
-        prompt: "CHOOSE A FLIGHT",
-        labels: { about: "ABOUT ME", skills: "SKILLS", projects: "PROJECTS", contact: "CONTACT" },
-        terminal: "LORENA AIRPORT · TERMINAL 01",
-        status: "ALL GATES OPEN",
-        selected: "DESTINATION SELECTED",
-        back: "← BACK TO DEPARTURES",
+        welcome: "WELCOME ABOARD \u00b7 LC / 2026", headline: ["YOUR NEXT", "DESTINATION:", "", "LORENA."],
+        intro: "A creative journey through code, collaboration and human-centred technology.", hint: "ISOMETRIC TERMINAL \u00b7 SELECT A DESTINATION TO MOVE THE CAMERA",
+        departures: "DEPARTURES", prompt: "CHOOSE A FLIGHT", labels: { about: "ABOUT ME", skills: "SKILLS", projects: "PROJECTS", contact: "CONTACT" },
+        terminal: "LORENA AIRPORT \u00b7 TERMINAL 01", status: "ALL GATES OPEN", selected: "DESTINATION SELECTED", back: "\u2190 BACK TO DEPARTURES", close: "Close information window", footer: "LORENA AIRPORT \u00b7 BOARDING INFORMATION",
+        facts: { name: "Name", role: "Role", based: "Based in", languages: "Languages", roleValue: "Junior Web Developer", basedValue: "Stuttgart, Germany", languageList: ["Spanish", "German", "English", "French"] },
         destinations: {
-            about: { title: "ABOUT ME", description: "Get to know my creative journey and the way I work." },
+            about: { title: "Hello, I'm Lorena!", subtitle: "From education to web development.", description: "I'm Lorena Cazorla Mostazo, a junior web developer with a background in early childhood education. After several years working in education, I decided to explore my passion for technology and digital development.\n\nI enjoy creating intuitive, accessible and visually engaging web experiences. My background in education has helped me develop creativity, communication, problem-solving and teamwork skills, which I now bring into web development." },
             skills: { title: "SKILLS", description: "A look at my technical skills and favourite tools." },
             projects: { title: "PROJECTS", description: "Selected digital products and interactive work." },
-            contact: { title: "CONTACT", description: "Let’s talk about building something together." }
+            contact: { title: "CONTACT", description: "Let\u2019s talk about building something together." }
         }
     },
     es: {
-        welcome: "BIENVENIDA A BORDO · LC / 2026",
-        headline: ["TU PRÓXIMO", "DESTINO:", "", "LORENA."],
-        intro: "Un viaje creativo entre código, colaboración y tecnología centrada en las personas.",
-        hint: "TERMINAL ISOMÉRICA · ELIGE UN DESTINO PARA MOVER LA CÁMARA",
-        departures: "SALIDAS",
-        prompt: "ELIGE DESTINO",
-        labels: { about: "SOBRE MÍ", skills: "HABILIDADES", projects: "PROYECTOS", contact: "CONTACTO" },
-        terminal: "LORENA AIRPORT · TERMINAL 01",
-        status: "TODAS LAS PUERTAS ABIERTAS",
-        selected: "DESTINO SELECCIONADO",
-        back: "← VOLVER A SALIDAS",
+        welcome: "BIENVENIDA A BORDO \u00b7 LC / 2026", headline: ["TU PR\u00d3XIMO", "DESTINO:", "", "LORENA."],
+        intro: "Un viaje creativo entre c\u00f3digo, colaboraci\u00f3n y tecnolog\u00eda centrada en las personas.", hint: "TERMINAL ISOM\u00c9RICA \u00b7 ELIGE UN DESTINO PARA MOVER LA C\u00c1MARA",
+        departures: "SALIDAS", prompt: "ELIGE DESTINO", labels: { about: "SOBRE M\u00cd", skills: "HABILIDADES", projects: "PROYECTOS", contact: "CONTACTO" },
+        terminal: "LORENA AIRPORT \u00b7 TERMINAL 01", status: "TODAS LAS PUERTAS ABIERTAS", selected: "DESTINO SELECCIONADO", back: "\u2190 VOLVER A SALIDAS", close: "Cerrar ventana informativa", footer: "LORENA AIRPORT \u00b7 INFORMACI\u00d3N DE EMBARQUE",
+        facts: { name: "Nombre", role: "Perfil", based: "Ubicaci\u00f3n", languages: "Idiomas", roleValue: "Desarrolladora web junior", basedValue: "Stuttgart, Alemania", languageList: ["Espa\u00f1ol", "Alem\u00e1n", "Ingl\u00e9s", "Franc\u00e9s"] },
         destinations: {
-            about: { title: "SOBRE MÍ", description: "Conoce mi recorrido creativo y mi forma de trabajar." },
-            skills: { title: "HABILIDADES", description: "Un resumen de mis habilidades técnicas y herramientas." },
-            projects: { title: "PROYECTOS", description: "Una selección de productos digitales y trabajos interactivos." },
+            about: { title: "\u00a1Hola, soy Lorena!", subtitle: "De la educaci\u00f3n al desarrollo web.", description: "Soy Lorena Cazorla Mostazo, desarrolladora web junior con formaci\u00f3n y experiencia en educaci\u00f3n infantil. Despu\u00e9s de varios a\u00f1os trabajando en educaci\u00f3n, decid\u00ed explorar mi pasi\u00f3n por la tecnolog\u00eda y el desarrollo digital.\n\nDisfruto creando experiencias web intuitivas, accesibles y visualmente atractivas. Mi experiencia en educaci\u00f3n me ha ayudado a desarrollar creatividad, comunicaci\u00f3n, resoluci\u00f3n de problemas y trabajo en equipo, habilidades que ahora aporto al desarrollo web." },
+            skills: { title: "HABILIDADES", description: "Un resumen de mis habilidades t\u00e9cnicas y herramientas." },
+            projects: { title: "PROYECTOS", description: "Una selecci\u00f3n de productos digitales y trabajos interactivos." },
             contact: { title: "CONTACTO", description: "Hablemos de una idea que podamos construir juntas." }
         }
     }
@@ -1076,19 +1058,51 @@ animar();
 
 const informacion = document.getElementById("informacion");
 const titulo = document.getElementById("titulo-destino");
+const subtitulo = document.getElementById("subtitulo-destino");
 const descripcion = document.getElementById("descripcion-destino");
 const botonVolver = document.getElementById("volver");
+const botonCerrar = document.getElementById("cerrar-informacion");
 const botonesDestino = document.querySelectorAll("[data-destino]");
 const botonesIdioma = document.querySelectorAll("[data-idioma]");
+const panelDetallesAbout = document.getElementById("about-details");
 let idiomaActual = "de";
 let destinoSeleccionado = null;
+let focoAnterior = null;
+let temporizadorCierre = null;
+
+function actualizarContenidoDestino() {
+    if (!destinoSeleccionado) return;
+    const copy = traducciones[idiomaActual];
+    const destino = copy.destinations[destinoSeleccionado];
+    titulo.textContent = destino.title;
+    descripcion.textContent = destino.description;
+    subtitulo.textContent = destino.subtitle || "";
+    subtitulo.hidden = !destino.subtitle;
+    document.getElementById("info-flight-code").textContent = `LC-00${["about", "skills", "projects", "contact"].indexOf(destinoSeleccionado) + 1}`;
+    document.getElementById("info-section-label").textContent = copy.labels[destinoSeleccionado];
+    panelDetallesAbout.hidden = destinoSeleccionado !== "about";
+    if (destinoSeleccionado === "about") {
+        const facts = copy.facts;
+        document.querySelector('[data-fact="name-label"]').textContent = facts.name;
+        document.querySelector('[data-fact="role-label"]').textContent = facts.role;
+        document.querySelector('[data-fact="based-label"]').textContent = facts.based;
+        document.querySelector('[data-fact="languages-label"]').textContent = facts.languages;
+        document.querySelector('[data-fact="name"]').textContent = "Lorena Cazorla Mostazo";
+        document.querySelector('[data-fact="role"]').textContent = facts.roleValue;
+        document.querySelector('[data-fact="based"]').textContent = facts.basedValue;
+        document.getElementById("about-languages").replaceChildren(...facts.languageList.map((language) => {
+            const tag = document.createElement("span");
+            tag.textContent = language;
+            return tag;
+        }));
+    }
+}
 
 function actualizarIdioma(idioma) {
     const copy = traducciones[idioma];
     if (!copy) return;
     idiomaActual = idioma;
     document.documentElement.lang = idioma;
-
     document.getElementById("welcome-tag").textContent = copy.welcome;
     copy.headline.forEach((linea, indice) => {
         document.getElementById(`hero-line-${indice + 1}`).textContent = linea;
@@ -1100,52 +1114,62 @@ function actualizarIdioma(idioma) {
     document.getElementById("terminal-caption").textContent = copy.terminal;
     document.getElementById("gate-status-label").textContent = copy.status;
     document.getElementById("destination-kicker").textContent = copy.selected;
+    document.getElementById("info-footer-label").textContent = copy.footer;
     botonVolver.textContent = copy.back;
-
+    botonCerrar.setAttribute("aria-label", copy.close);
     botonesDestino.forEach((boton) => {
         boton.querySelector("[data-label]").textContent = copy.labels[boton.dataset.destino];
     });
     botonesIdioma.forEach((boton) => {
         boton.setAttribute("aria-pressed", String(boton.dataset.idioma === idioma));
     });
-
     dibujarPanelSalidas(idioma);
-    if (destinoSeleccionado) {
-        const destino = copy.destinations[destinoSeleccionado];
-        titulo.textContent = destino.title;
-        descripcion.textContent = destino.description;
-    }
+    actualizarContenidoDestino();
 }
 
 function mostrarDestino(destino) {
-    const contenido = traducciones[idiomaActual].destinations[destino];
-    if (!contenido) return;
+    if (!traducciones[idiomaActual].destinations[destino]) return;
+    clearTimeout(temporizadorCierre);
+    const primeraApertura = !destinoSeleccionado;
+    if (primeraApertura) focoAnterior = document.activeElement;
     destinoSeleccionado = destino;
-    titulo.textContent = contenido.title;
-    descripcion.textContent = contenido.description;
+    actualizarContenidoDestino();
     informacion.hidden = false;
+    informacion.classList.remove("is-closing");
     document.body.classList.add("has-destination");
     botonesDestino.forEach((boton) => {
         if (boton.dataset.destino === destino) boton.setAttribute("aria-current", "true");
         else boton.removeAttribute("aria-current");
     });
     moverCamara(destino);
+    if (primeraApertura) requestAnimationFrame(() => informacion.focus({ preventScroll: true }));
+}
+
+function cerrarDestino() {
+    if (!destinoSeleccionado || informacion.classList.contains("is-closing")) return;
+    informacion.classList.add("is-closing");
+    destinoSeleccionado = null;
+    document.body.classList.remove("has-destination");
+    botonesDestino.forEach((boton) => boton.removeAttribute("aria-current"));
+    moverCamara("inicio");
+    temporizadorCierre = window.setTimeout(() => {
+        informacion.hidden = true;
+        informacion.classList.remove("is-closing");
+        if (focoAnterior?.isConnected) focoAnterior.focus({ preventScroll: true });
+        focoAnterior = null;
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240);
 }
 
 botonesDestino.forEach((boton) => {
     boton.addEventListener("click", () => mostrarDestino(boton.dataset.destino));
 });
-
 botonesIdioma.forEach((boton) => {
     boton.addEventListener("click", () => actualizarIdioma(boton.dataset.idioma));
 });
-
-botonVolver.addEventListener("click", () => {
-    informacion.hidden = true;
-    destinoSeleccionado = null;
-    document.body.classList.remove("has-destination");
-    botonesDestino.forEach((boton) => boton.removeAttribute("aria-current"));
-    moverCamara("inicio");
+botonVolver.addEventListener("click", cerrarDestino);
+botonCerrar.addEventListener("click", cerrarDestino);
+window.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape" && destinoSeleccionado) cerrarDestino();
 });
 
 window.addEventListener("resize", () => {

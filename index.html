@@ -38,13 +38,31 @@
                 <p class="hero-hint" id="hero-hint">ISOMETRIC TERMINAL · SELECT A DESTINATION TO MOVE THE CAMERA</p>
             </section>
 
-            <section id="informacion" class="destination-card" aria-live="polite" hidden>
-                <div class="destination-card-copy">
-                    <p class="destination-kicker" id="destination-kicker">DESTINATION SELECTED</p>
+            <section id="informacion" class="destination-card" role="dialog" aria-labelledby="titulo-destino" aria-describedby="descripcion-destino" tabindex="-1" hidden>
+                <header class="info-window-header">
+                    <div>
+                        <p class="destination-kicker" id="destination-kicker">DESTINATION SELECTED</p>
+                        <p class="flight-reference"><span id="info-flight-code">LC-001</span><span id="info-section-label">ABOUT ME</span></p>
+                    </div>
+                    <button id="cerrar-informacion" class="close-info" type="button" aria-label="Close information window">×</button>
+                </header>
+                <div class="info-window-content">
                     <h2 id="titulo-destino"></h2>
-                    <p id="descripcion-destino"></p>
+                    <p class="info-subtitle" id="subtitulo-destino" hidden></p>
+                    <p class="info-description" id="descripcion-destino"></p>
+                    <div id="about-details" class="about-details" hidden>
+                        <div class="profile-facts">
+                            <div><span data-fact="name-label">Name</span><strong data-fact="name"></strong></div>
+                            <div><span data-fact="role-label">Role</span><strong data-fact="role"></strong></div>
+                            <div><span data-fact="based-label">Based in</span><strong data-fact="based"></strong></div>
+                        </div>
+                        <div class="language-facts"><span data-fact="languages-label">Languages</span><div id="about-languages"></div></div>
+                    </div>
                 </div>
-                <button id="volver" type="button">← BACK TO DEPARTURES</button>
+                <footer class="info-window-footer">
+                    <span id="info-footer-label">LORENA AIRPORT · BOARDING INFORMATION</span>
+                    <button id="volver" type="button">BACK TO DEPARTURES</button>
+                </footer>
             </section>
 
             <aside id="departures" class="departures-panel" aria-labelledby="departures-heading">

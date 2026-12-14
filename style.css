@@ -47,20 +47,6 @@ button {
     height: 100%;
 }
 
-.traveler-figure {
-    position: fixed;
-    z-index: 1;
-    right: clamp(290px, 27vw, 500px);
-    bottom: 1.5%;
-    left: auto;
-    width: clamp(185px, 17vw, 305px);
-    max-height: 50vh;
-    object-fit: contain;
-    object-position: bottom left;
-    pointer-events: none;
-    user-select: none;
-}
-
 .interface-layer {
     position: fixed;
     inset: 0;
@@ -440,11 +426,6 @@ button {
 }
 
 @media (max-width: 900px) {
-    .traveler-figure {
-        right: 40%;
-        width: clamp(130px, 18vw, 180px);
-        max-height: 25vh;
-    }
     .brand {
         top: 18px;
         left: 20px;
@@ -568,9 +549,6 @@ button {
 }
 
 @media (max-width: 650px) {
-    .traveler-figure {
-        display: none;
-    }
     .brand {
         top: 12px;
         left: 12px;
@@ -739,9 +717,6 @@ button {
 }
 
 @media (max-width: 380px) {
-    .traveler-figure {
-        display: none;
-    }
     .departures-heading-row h2 {
         font-size: 18px;
     }

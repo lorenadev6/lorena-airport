@@ -27,6 +27,12 @@ const traducciones = {
             ],
             languagesTitle: "Sprachen", languages: [{ name: "Spanisch", level: "Muttersprache" }, { name: "Deutsch", level: "B2 \u00b7 TELC" }, { name: "Englisch", level: "B2" }, { name: "Franz\u00f6sisch", level: "B2 \u00b7 Alliance Fran\u00e7aise" }]
         },
+        skills: [
+            { title: "Frontend", tools: ["HTML", "CSS", "JavaScript", "Responsive Design", "Barrierefreiheit"], description: "Ich entwickle responsive Oberflächen und achte auf Tastaturbedienung, klare Navigation und verständliche Inhalte. In Aula Circular habe ich Katalog, Suche und Ansichten mitgestaltet." },
+            { title: "Backend & Daten", tools: ["Node.js", "REST-APIs", "SQL", "PostgreSQL"], description: "In meinem DAW-Projekt habe ich mit API-Endpunkten, Datenabfragen und Anwendungsabläufen für Ausleihe und Anfragen gearbeitet." },
+            { title: "Werkzeuge & Qualität", tools: ["Git", "GitHub", "VS Code", "Tests"], description: "Ich nutze Versionskontrolle und überprüfe Funktionen, Fehlermeldungen, Zugänglichkeit und verschiedene Bildschirmgrößen anhand konkreter Testfälle." },
+            { title: "Interaktive Gestaltung", tools: ["Three.js", "3D-Interaktion"], description: "Dieses Portfolio ist ein persönliches Projekt mit einer interaktiven 3D-Flughafenszene, Kamerafahrten und auswählbaren Zielen." }
+        ],
         destinations: {
             about: { title: "ABOUT ME", description: "Mein Weg von der fr\u00fchkindlichen Bildung zur Webentwicklung." },
             skills: { title: "KENNTNISSE", description: "Ein\u00a0\u00dcberblick\u00a0\u00fcber\u00a0meine\u00a0technischen\u00a0F\u00e4higkeiten\u00a0und\u00a0Werkzeuge." },
@@ -60,6 +66,12 @@ const traducciones = {
             ],
             languagesTitle: "Languages", languages: [{ name: "Spanish", level: "Native" }, { name: "German", level: "B2 \u00b7 TELC" }, { name: "English", level: "B2" }, { name: "French", level: "B2 \u00b7 Alliance Fran\u00e7aise" }]
         },
+        skills: [
+            { title: "Frontend", tools: ["HTML", "CSS", "JavaScript", "Responsive design", "Accessibility"], description: "I build responsive interfaces with keyboard access, clear navigation and readable content in mind. In Aula Circular, I worked on the catalogue, search and page layouts." },
+            { title: "Backend & data", tools: ["Node.js", "REST APIs", "SQL", "PostgreSQL"], description: "In my DAW project, I worked with API endpoints, database queries, and workflows for loans and requests." },
+            { title: "Tools & quality", tools: ["Git", "GitHub", "VS Code", "Testing"], description: "I use version control and check features, errors, accessibility and different screen sizes against concrete test cases." },
+            { title: "Interactive design", tools: ["Three.js", "3D interaction"], description: "This portfolio is a personal project featuring an interactive 3D airport scene, camera movement and selectable destinations." }
+        ],
         destinations: {
             about: { title: "ABOUT ME", description: "My journey from early childhood education to web development." },
             skills: { title: "SKILLS", description: "A look at my technical skills and favourite tools." },
@@ -93,6 +105,12 @@ const traducciones = {
             ],
             languagesTitle: "Idiomas", languages: [{ name: "Espa\u00f1ol", level: "Nativo" }, { name: "Alem\u00e1n", level: "B2 \u00b7 TELC" }, { name: "Ingl\u00e9s", level: "B2" }, { name: "Franc\u00e9s", level: "B2 \u00b7 Alliance Fran\u00e7aise" }]
         },
+        skills: [
+            { title: "Frontend", tools: ["HTML", "CSS", "JavaScript", "Diseño responsive", "Accesibilidad"], description: "Creo interfaces adaptables con navegación por teclado, recorridos claros y contenido legible. En Aula Circular trabajé en el catálogo, las búsquedas y las vistas de la aplicación." },
+            { title: "Backend y datos", tools: ["Node.js", "API REST", "SQL", "PostgreSQL"], description: "En mi proyecto de DAW he trabajado con rutas de API, consultas de datos y flujos de préstamos y solicitudes." },
+            { title: "Herramientas y calidad", tools: ["Git", "GitHub", "VS Code", "Pruebas"], description: "Utilizo control de versiones y verifico funciones, errores, accesibilidad y diferentes tamaños de pantalla mediante casos de prueba concretos." },
+            { title: "Diseño interactivo", tools: ["Three.js", "Interacción 3D"], description: "Este portfolio es un proyecto personal con una escena de aeropuerto 3D interactiva, movimiento de cámara y destinos seleccionables." }
+        ],
         destinations: {
             about: { title: "SOBRE M\u00cd", description: "Mi camino desde la educaci\u00f3n infantil hacia el desarrollo web." },
             skills: { title: "HABILIDADES", description: "Un resumen de mis habilidades t\u00e9cnicas y herramientas." },
@@ -639,6 +657,41 @@ orientarHaciaCamara(bocadillo);
 bocadillo.renderOrder = 2;
 escena.add(bocadillo);
 
+const botonBocadillo = document.getElementById("welcome-bubble-trigger");
+const esquinasBocadillo = [
+    new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()
+];
+const posicionesEsquinasBocadillo = [
+    [-1, -1], [1, -1], [-1, 1], [1, 1]
+];
+
+function actualizarZonaClicBocadillo() {
+    const mitadAncho = bocadillo.geometry.parameters.width / 2;
+    const mitadAlto = bocadillo.geometry.parameters.height / 2;
+    let izquierda = Infinity;
+    let derecha = -Infinity;
+    let arriba = -Infinity;
+    let abajo = Infinity;
+    esquinasBocadillo.forEach((punto, indice) => {
+        punto.set(
+            posicionesEsquinasBocadillo[indice][0] * mitadAncho,
+            posicionesEsquinasBocadillo[indice][1] * mitadAlto,
+            0
+        );
+        punto.applyMatrix4(bocadillo.matrixWorld).project(camara);
+        izquierda = Math.min(izquierda, punto.x);
+        derecha = Math.max(derecha, punto.x);
+        arriba = Math.max(arriba, punto.y);
+        abajo = Math.min(abajo, punto.y);
+    });
+    const ancho = contenedor.clientWidth;
+    const alto = contenedor.clientHeight;
+    botonBocadillo.style.left = `${(izquierda + 1) * ancho / 2}px`;
+    botonBocadillo.style.top = `${(1 - arriba) * alto / 2}px`;
+    botonBocadillo.style.width = `${(derecha - izquierda) * ancho / 2}px`;
+    botonBocadillo.style.height = `${(arriba - abajo) * alto / 2}px`;
+}
+
 // Mostrador SKILLS en primer plano a la derecha del pasillo.
 const grupoSkills = new THREE.Group();
 escena.add(grupoSkills);
@@ -1173,6 +1226,7 @@ function animar() {
         }
     }
     renderizador.render(escena, camara);
+    actualizarZonaClicBocadillo();
 }
 animar();
 
@@ -1186,6 +1240,7 @@ const panelDeparturesHTML = document.getElementById("departures");
 const botonesDestino = document.querySelectorAll("[data-destino]");
 const botonesIdioma = document.querySelectorAll("[data-idioma]");
 const panelDetallesAbout = document.getElementById("about-details");
+const panelDetallesSkills = document.getElementById("skills-details");
 let idiomaActual = "de";
 let destinoSeleccionado = null;
 let focoAnterior = null;
@@ -1267,9 +1322,43 @@ function actualizarAbout(copy) {
     }));
 }
 
+function actualizarSkills(copy) {
+    const grid = document.getElementById("skills-grid");
+    grid.replaceChildren(...copy.skills.map((skill, index) => {
+        const card = document.createElement("section");
+        card.className = "skill-card";
+        card.dataset.accent = String(index + 1);
+        const heading = document.createElement("h3");
+        heading.textContent = skill.title;
+        const description = document.createElement("p");
+        description.textContent = skill.description;
+        const tags = document.createElement("ul");
+        tags.className = "skill-tags";
+        tags.setAttribute("aria-label", skill.title);
+        tags.replaceChildren(...skill.tools.map((tool) => {
+            const item = document.createElement("li");
+            item.textContent = tool;
+            return item;
+        }));
+        card.append(heading, description, tags);
+        return card;
+    }));
+}
+
 function actualizarContenidoDestino() {
     if (!destinoSeleccionado) return;
     const copy = traducciones[idiomaActual];
+    if (destinoSeleccionado === "welcome") {
+        titulo.textContent = "¡Bienvenidos!";
+        descripcion.textContent = "Bienvenidos a mi portfolio personal. Si quieres saber más información sobre mi formación, proyectos o quién soy, clica sobre los diferentes vuelos que aparecen en el panel derecho inferior. ¡Buen viaje!";
+        subtitulo.textContent = "";
+        subtitulo.hidden = true;
+        document.getElementById("info-flight-code").textContent = "LC-WEL";
+        document.getElementById("info-section-label").textContent = "WELCOME ABOARD";
+        panelDetallesAbout.hidden = true;
+        panelDetallesSkills.hidden = true;
+        return;
+    }
     const contenido = destinoSeleccionado === "about" ? copy.about : copy.destinations[destinoSeleccionado];
     titulo.textContent = contenido.title;
     descripcion.textContent = contenido.description;
@@ -1278,6 +1367,7 @@ function actualizarContenidoDestino() {
     document.getElementById("info-flight-code").textContent = `LC-00${["about", "skills", "projects", "contact"].indexOf(destinoSeleccionado) + 1}`;
     document.getElementById("info-section-label").textContent = copy.labels[destinoSeleccionado];
     panelDetallesAbout.hidden = destinoSeleccionado !== "about";
+    panelDetallesSkills.hidden = destinoSeleccionado !== "skills";
     if (destinoSeleccionado === "about") {
         document.querySelector('[data-fact="name-label"]').textContent = copy.facts.name;
         document.querySelector('[data-fact="role-label"]').textContent = copy.facts.role;
@@ -1287,6 +1377,7 @@ function actualizarContenidoDestino() {
         document.querySelector('[data-fact="based"]').textContent = copy.facts.basedValue;
         actualizarAbout(copy);
     }
+    if (destinoSeleccionado === "skills") actualizarSkills(copy);
 }
 
 function actualizarIdioma(idioma) {
@@ -1319,7 +1410,7 @@ function actualizarIdioma(idioma) {
 }
 
 function mostrarDestino(destino) {
-    if (!traducciones[idiomaActual].destinations[destino]) return;
+    if (destino !== "welcome" && !traducciones[idiomaActual].destinations[destino]) return;
     clearTimeout(temporizadorCierre);
     const primeraApertura = !destinoSeleccionado;
     if (primeraApertura) focoAnterior = document.activeElement;
@@ -1333,7 +1424,7 @@ function mostrarDestino(destino) {
         if (boton.dataset.destino === destino) boton.setAttribute("aria-current", "true");
         else boton.removeAttribute("aria-current");
     });
-    moverCamara(destino);
+    moverCamara(destino === "welcome" ? "inicio" : destino);
     if (primeraApertura) requestAnimationFrame(() => informacion.focus({ preventScroll: true }));
 }
 
@@ -1356,6 +1447,7 @@ function cerrarDestino() {
 botonesDestino.forEach((boton) => {
     boton.addEventListener("click", () => mostrarDestino(boton.dataset.destino));
 });
+botonBocadillo.addEventListener("click", () => mostrarDestino("welcome"));
 botonesIdioma.forEach((boton) => {
     boton.addEventListener("click", () => actualizarIdioma(boton.dataset.idioma));
 });

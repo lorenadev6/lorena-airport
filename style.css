@@ -55,6 +55,26 @@ button {
     pointer-events: none;
 }
 
+.welcome-bubble-trigger {
+    position: fixed;
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.welcome-bubble-trigger:focus-visible {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
+
+.has-destination .welcome-bubble-trigger {
+    display: none;
+}
+
 .brand {
     position: absolute;
     top: 4.2%;
@@ -368,6 +388,17 @@ button {
 .info-description { max-width: 760px; margin: 20px 0 0; color: #292d32; font-size: 16px; line-height: 1.7; white-space: pre-line; }
 .about-details { display: flex; flex-direction: column; gap: 22px; margin-top: 26px; }
 .about-details[hidden] { display: none; }
+.skills-details { margin-top: 24px; }
+.skills-details[hidden] { display: none; }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.skill-card { min-width: 0; padding: 18px; border: 1px solid rgba(23,23,23,.16); border-top: 4px solid var(--amarillo); border-radius: 10px; background: rgba(255,255,255,.68); }
+.skill-card[data-accent="2"] { border-top-color: var(--azul); }
+.skill-card[data-accent="3"] { border-top-color: var(--coral); }
+.skill-card[data-accent="4"] { border-top-color: var(--rosa); }
+.skill-card h3 { margin: 0 0 10px; font-family: Arial, Helvetica, sans-serif; font-size: 21px; line-height: 1.15; }
+.skill-card p { margin: 0; color: #353a40; font-size: 13px; line-height: 1.55; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 0; padding: 0; list-style: none; }
+.skill-tags li { padding: 6px 9px; border: 1px solid rgba(36,84,244,.2); border-radius: 5px; color: #1738a5; background: rgba(236,243,255,.75); font-size: 11px; font-weight: 700; }
 .profile-facts, .language-facts { padding: 17px; border: 1px solid rgba(23,23,23,.14); border-radius: 10px; background: rgba(255,255,255,.62); }
 .profile-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .profile-facts div { display: grid; gap: 5px; min-width: 0; }
@@ -549,6 +580,9 @@ button {
 }
 
 @media (max-width: 650px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .skills-details { margin-top: 18px; }
+    .skill-card { padding: 15px; }
     .brand {
         top: 12px;
         left: 12px;

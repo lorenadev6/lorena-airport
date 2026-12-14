@@ -589,11 +589,53 @@ const materialViajera = new THREE.MeshBasicMaterial({
     side: THREE.DoubleSide,
     depthWrite: false
 });
-const viajera = new THREE.Mesh(new THREE.PlaneGeometry(1.93, 2.9), materialViajera);
-viajera.position.set(-11.5, 1.45, 7.15);
+const viajera = new THREE.Mesh(new THREE.PlaneGeometry(2.895, 4.35), materialViajera);
+viajera.position.set(-11.5, 2.175, 7.15);
 orientarHaciaCamara(viajera);
 viajera.renderOrder = 1;
 escena.add(viajera);
+
+const lienzoBienvenida = document.createElement("canvas");
+lienzoBienvenida.width = 768;
+lienzoBienvenida.height = 240;
+const contextoBienvenida = lienzoBienvenida.getContext("2d");
+contextoBienvenida.fillStyle = "#171717";
+contextoBienvenida.beginPath();
+contextoBienvenida.roundRect(12, 12, 744, 190, 36);
+contextoBienvenida.fill();
+contextoBienvenida.fillStyle = "#F8DA3D";
+contextoBienvenida.beginPath();
+contextoBienvenida.roundRect(20, 20, 728, 174, 30);
+contextoBienvenida.fill();
+contextoBienvenida.beginPath();
+contextoBienvenida.moveTo(116, 188);
+contextoBienvenida.lineTo(160, 188);
+contextoBienvenida.lineTo(118, 232);
+contextoBienvenida.closePath();
+contextoBienvenida.fillStyle = "#171717";
+contextoBienvenida.fill();
+contextoBienvenida.beginPath();
+contextoBienvenida.moveTo(122, 188);
+contextoBienvenida.lineTo(150, 188);
+contextoBienvenida.lineTo(121, 218);
+contextoBienvenida.closePath();
+contextoBienvenida.fillStyle = "#F8DA3D";
+contextoBienvenida.fill();
+contextoBienvenida.fillStyle = "#171717";
+contextoBienvenida.font = "900 72px Arial, sans-serif";
+contextoBienvenida.textAlign = "center";
+contextoBienvenida.textBaseline = "middle";
+contextoBienvenida.fillText("¡Bienvenidos!", 390, 108, 680);
+const texturaBienvenida = new THREE.CanvasTexture(lienzoBienvenida);
+texturaBienvenida.colorSpace = THREE.SRGBColorSpace;
+const bocadillo = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 1.0),
+    new THREE.MeshBasicMaterial({ map: texturaBienvenida, side: THREE.DoubleSide, transparent: true })
+);
+bocadillo.position.set(-8.3, 5.0, 7.15);
+orientarHaciaCamara(bocadillo);
+bocadillo.renderOrder = 2;
+escena.add(bocadillo);
 
 // Mostrador SKILLS en primer plano a la derecha del pasillo.
 const grupoSkills = new THREE.Group();

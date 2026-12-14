@@ -589,8 +589,8 @@ const materialViajera = new THREE.MeshBasicMaterial({
     side: THREE.DoubleSide,
     depthWrite: false
 });
-const viajera = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 2.025), materialViajera);
-viajera.position.set(-11.5, 1.02, 7.15);
+const viajera = new THREE.Mesh(new THREE.PlaneGeometry(1.93, 2.9), materialViajera);
+viajera.position.set(-11.5, 1.45, 7.15);
 orientarHaciaCamara(viajera);
 viajera.renderOrder = 1;
 escena.add(viajera);

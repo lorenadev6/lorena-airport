@@ -579,7 +579,7 @@ crearBloque(1.08, 1.62, 0.82, rosa, -11.5, 0.81, 8.0);
 crearBloque(1.28, 0.16, 1.02, negro, -11.5, 1.7, 8.0);
 crearPanelTexto("CONTACT", "#171717", "#F8DA3D", 1.42, 0.32, -11.5, 1.94, 8.62, null, 0);
 
-// Viajera a escala de la terminal, junto al podio rosa de la puerta A1.
+// Viajera a escala de la terminal, en el pasillo central indicado en la referencia.
 const texturaViajera = new THREE.TextureLoader().load("./Viajera-transparente.png");
 texturaViajera.colorSpace = THREE.SRGBColorSpace;
 const materialViajera = new THREE.MeshBasicMaterial({
@@ -590,7 +590,7 @@ const materialViajera = new THREE.MeshBasicMaterial({
     depthWrite: false
 });
 const viajera = new THREE.Mesh(new THREE.PlaneGeometry(2.895, 4.35), materialViajera);
-viajera.position.set(-11.5, 2.175, 7.15);
+viajera.position.set(-5.5, 2.175, 2.5);
 orientarHaciaCamara(viajera);
 viajera.renderOrder = 1;
 escena.add(viajera);
@@ -632,7 +632,7 @@ const bocadillo = new THREE.Mesh(
     new THREE.PlaneGeometry(3.2, 1.0),
     new THREE.MeshBasicMaterial({ map: texturaBienvenida, side: THREE.DoubleSide, transparent: true })
 );
-bocadillo.position.set(-8.3, 5.0, 7.15);
+bocadillo.position.set(-2.3, 5.0, 2.5);
 orientarHaciaCamara(bocadillo);
 bocadillo.renderOrder = 2;
 escena.add(bocadillo);

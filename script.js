@@ -164,7 +164,7 @@ function moverCamara(destino) {
 }
 
 const renderizador = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-renderizador.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderizador.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2));
 renderizador.setSize(contenedor.clientWidth, contenedor.clientHeight);
 renderizador.shadowMap.enabled = true;
 renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -582,10 +582,11 @@ crearPanelTexto("CONTACT", "#171717", "#F8DA3D", 1.42, 0.32, -11.5, 1.94, 8.62, 
 // Viajera a escala de la terminal, en el pasillo central indicado en la referencia.
 const texturaViajera = new THREE.TextureLoader().load("./Viajera-transparente.png");
 texturaViajera.colorSpace = THREE.SRGBColorSpace;
+texturaViajera.anisotropy = renderizador.capabilities.getMaxAnisotropy();
 const materialViajera = new THREE.MeshBasicMaterial({
     map: texturaViajera,
     transparent: true,
-    alphaTest: 0.025,
+    alphaTest: 0.08,
     side: THREE.DoubleSide,
     depthWrite: false
 });
@@ -596,9 +597,10 @@ viajera.renderOrder = 1;
 escena.add(viajera);
 
 const lienzoBienvenida = document.createElement("canvas");
-lienzoBienvenida.width = 768;
-lienzoBienvenida.height = 240;
+lienzoBienvenida.width = 1536;
+lienzoBienvenida.height = 480;
 const contextoBienvenida = lienzoBienvenida.getContext("2d");
+contextoBienvenida.scale(2, 2);
 contextoBienvenida.fillStyle = "#171717";
 contextoBienvenida.beginPath();
 contextoBienvenida.roundRect(12, 12, 744, 190, 36);
@@ -632,7 +634,7 @@ const bocadillo = new THREE.Mesh(
     new THREE.PlaneGeometry(3.2, 1.0),
     new THREE.MeshBasicMaterial({ map: texturaBienvenida, side: THREE.DoubleSide, transparent: true })
 );
-bocadillo.position.set(-2.3, 5.0, 2.5);
+bocadillo.position.set(-3.3, 4.8, 2.5);
 orientarHaciaCamara(bocadillo);
 bocadillo.renderOrder = 2;
 escena.add(bocadillo);
@@ -1396,7 +1398,7 @@ window.addEventListener("resize", () => {
     camara.top = nuevaAlturaVista;
     camara.bottom = -nuevaAlturaVista;
     camara.updateProjectionMatrix();
-    renderizador.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderizador.setPixelRatio(Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2));
     renderizador.setSize(nuevoAncho, nuevoAlto);
 });
 

@@ -533,6 +533,27 @@ crearBloque(12.8, 4.6, 0.5, negro, zonasTerminal.departures.x, 4.95, zonasTermin
 const geometriaFrenteCheckin = new THREE.BoxGeometry(2.38, 0.78, 0.07);
 const geometriaMarcoMonitor = new THREE.BoxGeometry(1.72, 1.15, 0.2);
 const geometriaCristalMonitor = new THREE.BoxGeometry(1.52, 0.95, 0.035);
+const lienzoCheckin = document.createElement("canvas");
+lienzoCheckin.width = 512;
+lienzoCheckin.height = 320;
+const contextoCheckin = lienzoCheckin.getContext("2d");
+contextoCheckin.fillStyle = "#102846";
+contextoCheckin.fillRect(0, 0, 512, 320);
+contextoCheckin.fillStyle = "#3BD6CF";
+contextoCheckin.fillRect(0, 0, 512, 15);
+contextoCheckin.font = "bold 47px Arial, sans-serif";
+contextoCheckin.fillStyle = "#FFFFFF";
+contextoCheckin.fillText("LorenaAirport", 30, 95, 452);
+contextoCheckin.fillStyle = "#3BD6CF";
+contextoCheckin.fillRect(30, 116, 452, 3);
+contextoCheckin.font = "bold 29px Arial, sans-serif";
+contextoCheckin.fillText("CHECK-IN OPEN", 30, 190);
+contextoCheckin.fillStyle = "#D7E8F7";
+contextoCheckin.font = "24px Arial, sans-serif";
+contextoCheckin.fillText("GATE A1  ·  BOARDING", 30, 243);
+const texturaCheckin = new THREE.CanvasTexture(lienzoCheckin);
+texturaCheckin.colorSpace = THREE.SRGBColorSpace;
+const materialPantallaCheckin = new THREE.MeshBasicMaterial({ map: texturaCheckin });
 [-12.0, -8.5, -5.0].forEach((x) => {
     // Base clara, panel frontal azul insetado y sobre azul de atención.
     crearBloque(2.72, 1.34, 1.48, hormigon, x, 0.73, -5.6);
@@ -555,6 +576,9 @@ const geometriaCristalMonitor = new THREE.BoxGeometry(1.52, 0.95, 0.035);
     const cristalMonitor = new THREE.Mesh(geometriaCristalMonitor, negro);
     cristalMonitor.position.z = 0.112;
     grupoMonitor.add(cristalMonitor);
+    const pantallaEncendida = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 0.91), materialPantallaCheckin);
+    pantallaEncendida.position.z = 0.135;
+    grupoMonitor.add(pantallaEncendida);
     escena.add(grupoMonitor);
 });
 
@@ -728,6 +752,31 @@ const coloresRopa = ["#DA8E43", "#7457A3", "#C9634E", "#4E9DB0", "#D477A2"];
 const pantalonesPasajeros = ["#383F59", "#30384D", "#42526B", "#35374A", "#4A4255"];
 const pasajerosAnimados = [];
 
+function crearMaletaCabina(padre, x, z, color, escala = 1) {
+    const maleta = new THREE.Group();
+    maleta.position.set(x, 0, z);
+    maleta.scale.setScalar(escala);
+    padre.add(maleta);
+    const carcasa = new THREE.MeshStandardMaterial({ color, roughness: 0.72 });
+    const detalles = new THREE.MeshStandardMaterial({ color: "#303742", roughness: 0.8 });
+    const metal = new THREE.MeshStandardMaterial({ color: "#A4B0B9", metalness: 0.52, roughness: 0.52 });
+    const pieza = (ancho, alto, fondo, material, px, py, pz) => {
+        const objeto = new THREE.Mesh(new THREE.BoxGeometry(ancho, alto, fondo), material);
+        objeto.position.set(px, py, pz);
+        objeto.castShadow = true;
+        objeto.receiveShadow = true;
+        maleta.add(objeto);
+    };
+    pieza(0.39, 0.6, 0.3, carcasa, 0, 0.39, 0);
+    pieza(0.28, 0.035, 0.012, detalles, 0, 0.55, 0.157);
+    [-0.13, 0.13].forEach((lado) => {
+        pieza(0.055, 0.12, 0.075, detalles, lado, 0.06, 0);
+        pieza(0.025, 0.25, 0.025, metal, lado * 0.66, 0.81, 0);
+    });
+    pieza(0.23, 0.04, 0.055, detalles, 0, 0.95, 0);
+    return maleta;
+}
+
 function crearPasajeroSentado(fila, plaza, indice, actividad) {
     const pasajero = new THREE.Group();
     pasajero.position.set((plaza - 1.5) * 1.32, 0, -0.04);
@@ -811,6 +860,8 @@ function crearPasajeroSentado(fila, plaza, indice, actividad) {
         pieza(new THREE.BoxGeometry(0.4, 0.08, 0.18), pan, 0, 2.02, -0.34);
         [-0.16, 0.16].forEach((lado) => pieza(new THREE.SphereGeometry(0.08, 8, 6), piel, lado, 1.87, -0.33));
     }
+    crearMaletaCabina(pasajero, indice % 2 ? 0.52 : -0.52, -0.93,
+        ["#5B7891", "#A45E77", "#7C715E", "#527A76", "#8B6C96"][indice], 0.74);
 }
 
 crearPasajeroSentado(filaTrasera, 0, 0, "libro");
@@ -885,6 +936,7 @@ viajera.add(brazoSaludo);
 tramoViajera([0, 0, 0], [0.2, 0.25, 0.14], 0.105, chaquetaViajera, brazoSaludo);
 tramoViajera([0.2, 0.25, 0.14], [0.33, 0.62, 0.19], 0.08, pielViajera, brazoSaludo);
 piezaViajera(new THREE.SphereGeometry(0.105, 8, 6), pielViajera, 0.33, 0.62, 0.19, brazoSaludo);
+crearMaletaCabina(viajera, -0.75, 0.26, "#9B6C7D", 0.9);
 
 const lienzoBienvenida = document.createElement("canvas");
 lienzoBienvenida.width = 1536;
@@ -1046,6 +1098,8 @@ function crearPersonaMesaSkills(x, z, indice, actividad) {
         piezaZonaSkills(new THREE.SphereGeometry(0.075, 8, 6), piel, lado * 0.65, 2.12, -0.62, persona);
     });
     if (actividad === "lectura") cabezaMesa.rotation.x = -0.22;
+    crearMaletaCabina(persona, 0.62, -0.29,
+        ["#657B9C", "#A97B5D", "#6E8B78"][indice], 0.72);
 }
 
 function crearMesaSkills(x, z, actividad, indice) {
@@ -1443,7 +1497,11 @@ function crearPersonaTerminal(padre, posicion, opciones) {
         pieza(0.13, 0.67, 0.12, detalle, -0.21, 1.48, -0.21); // tira de mochila
         pieza(0.42, 0.64, 0.18, detalle, 0, 1.48, -0.29);
     } else if (opciones.rol === "expendedora") {
-        brazos[1].rotation.x = -0.58;
+        brazos[0].rotation.x = -0.8;
+    }
+    if (opciones.rol === "viajero" || opciones.rol === "expendedora") {
+        crearMaletaCabina(persona, opciones.rol === "expendedora" ? -0.7 : 0.68, 0.02,
+            opciones.rol === "expendedora" ? "#6E86A0" : "#A77659", 0.78);
     }
     return { persona, brazos, piernas };
 }
@@ -1489,6 +1547,7 @@ function crearClienteCafe(padre, x, z) {
     crearTramoHumano(brazoTaza, [0.02, -0.2, 0.25], [0.01, -0.28, 0.39], 0.07, piel);
     pieza(0.16, 0.17, 0.15, taza, 0.01, -0.19, 0.43, brazoTaza);
     pieza(0.14, 0.012, 0.13, cafe, 0.01, -0.1, 0.43, brazoTaza);
+    crearMaletaCabina(cliente, 0.72, 0.02, "#617B8C", 0.7);
     return brazoTaza;
 }
 
@@ -1651,7 +1710,7 @@ const viajeroControl = crearPersonaTerminal(grupoControlSeguridad, [arcoSegurida
     rol: "viajero", escala: 0.78, rotacion: 0.12,
     piel: "#B77C5D", pelo: "#302D31", ropa: "#B46A91", pantalon: "#414C62", detalle: "#7C7355"
 });
-const clienteExpendedora = crearPersonaTerminal(escena, [6.7, 0, -8.37], {
+const clienteExpendedora = crearPersonaTerminal(escena, [6.7, 0, -8.55], {
     rol: "expendedora", escala: 0.9, rotacion: Math.PI,
     piel: "#9A684E", pelo: "#272630", ropa: "#C2A551", pantalon: "#38475A", detalle: "#C2A551"
 });
@@ -1721,6 +1780,7 @@ function crearPersonaTumbada(sillon, colores, peloRecogido = false) {
         crearTramoHumano(persona, [lado * 2.2, 1.04, -0.81], [lado * 2.8, 0.65, -0.35], 0.08, ropa);
         crearTramoHumano(persona, [lado * 2.8, 0.65, -0.35], [lado * 2.8, 0.62, 0.1], 0.065, piel);
     });
+    crearMaletaCabina(sillon, 0.83, 0.62, peloRecogido ? "#7D5775" : "#527A76", 0.7);
 }
 crearPersonaTumbada(crearSillonReclinable(5.15, -5.9, "#518D91"), {
     piel: "#B77C5D", pelo: "#3B2929", ropa: "#E6A553", pantalon: "#34485C"
@@ -1803,6 +1863,7 @@ function animar() {
     const tiempo = performance.now();
     if (!movimientoReducidoCheckin.matches) {
         const pasoControl = Math.sin(tiempo * 0.0021);
+        clienteExpendedora.brazos[0].rotation.x = -0.8 + Math.sin(tiempo * 0.003) * 0.28;
         viajeroControl.persona.position.z = arcoSeguridadZ + Math.sin(tiempo * 0.0007) * 0.24;
         viajeroControl.piernas[0].rotation.x = pasoControl * 0.22;
         viajeroControl.piernas[1].rotation.x = -pasoControl * 0.22;
@@ -1819,6 +1880,7 @@ function animar() {
             brazo.rotation.x = Math.sin(tiempo * 0.0012 + fase) * 0.1;
         });
     } else {
+        clienteExpendedora.brazos[0].rotation.x = -0.8;
         viajeroControl.persona.position.z = arcoSeguridadZ;
         viajeroControl.piernas.forEach((pierna) => { pierna.rotation.x = 0; });
         viajeroControl.brazos.forEach((brazo) => { brazo.rotation.x = 0; });

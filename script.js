@@ -12,6 +12,7 @@ const traducciones = {
             title: "Hallo! Ich bin Lorena", subtitle: "Von der fr\u00fchkindlichen Bildung zur Webentwicklung: Ich verbinde zwei meiner gro\u00dfen Leidenschaften \u2013 Menschen und Technologie.",
             description: "Ich hei\u00dfe Lorena Cazorla Mostazo. Ich wurde in M\u00e1laga geboren und bin in V\u00e9lez-M\u00e1laga an der Costa del Sol aufgewachsen, wo ich bis zu meinem 24. Lebensjahr gelebt habe. Schon fr\u00fch interessierte ich mich sowohl f\u00fcr das Unterrichten als auch f\u00fcr Informatik. Nach meinem Studium und mehreren Jahren in der fr\u00fchkindlichen Bildung zog ich 2020 nach Stuttgart. Heute verbinde ich diese Erfahrungen mit meinem Weg in die Webentwicklung und interessiere mich f\u00fcr Frontend und Backend.",
             quote: "Ich glaube, dass Technologie ihren gr\u00f6\u00dften Wert entfaltet, wenn sie f\u00fcr Menschen gestaltet wird.", timelineTitle: "Mein Weg", timelineLabel: "MEINE ROUTE",
+            photos: { childhood: "Aus Málaga, den Blick schon immer aufs Meer gerichtet.", current: "Und ein Stück davon trage ich noch heute in mir.", childhoodAlt: "Lorena als Kind am Hafen, mit Blick nach rechts", currentAlt: "Aktuelles Foto von Lorena, mit Blick nach links" },
             timeline: [
                 { year: "2014\u20132018", title: "Universidad de M\u00e1laga", summary: "Studium der fr\u00fchkindlichen Bildung", detail: "Hier begann meine Hochschulausbildung und ich entwickelte meine p\u00e4dagogische Berufung weiter." },
                 { year: "2020", title: "Von M\u00e1laga nach Stuttgart", summary: "Ein Neuanfang in Deutschland", detail: "Mit 24 zog ich nach Deutschland und begann ein neues Kapitel in einem anderen Land, einer anderen Sprache und Kultur." },
@@ -66,6 +67,7 @@ const traducciones = {
             title: "Hi! I'm Lorena", subtitle: "From early childhood education to web development, bringing together two of my passions: people and technology.",
             description: "I'm Lorena Cazorla Mostazo. I was born in M\u00e1laga and grew up in V\u00e9lez-M\u00e1laga on the Costa del Sol, where I lived until I was 24. From an early age, I was drawn to both teaching and computers. After studying and working in early childhood education, I moved to Stuttgart in 2020. Today, I'm bringing those experiences into my journey towards web development, with an interest in both frontend and backend.",
             quote: "I believe technology is at its best when it is designed with people in mind.", timelineTitle: "My journey", timelineLabel: "CAREER ROUTE",
+            photos: { childhood: "From Málaga, always looking towards the sea.", current: "And I still carry a little of it with me.", childhoodAlt: "Lorena as a child by the harbour, looking to the right", currentAlt: "A recent photo of Lorena, looking to the left" },
             timeline: [
                 { year: "2014\u20132018", title: "Universidad de M\u00e1laga", summary: "Early Childhood Education", detail: "I began my university education here and deepened my commitment to teaching and learning." },
                 { year: "2020", title: "From M\u00e1laga to Stuttgart", summary: "A new chapter in Germany", detail: "At 24, I moved to Germany and started a new chapter in a different country, language and culture." },
@@ -120,6 +122,7 @@ const traducciones = {
             title: "\u00a1Hola! Soy Lorena", subtitle: "De la educaci\u00f3n infantil al desarrollo web, uniendo dos de mis grandes pasiones: las personas y la tecnolog\u00eda.",
             description: "Me llamo Lorena Cazorla Mostazo. Nac\u00ed en M\u00e1laga y crec\u00ed en V\u00e9lez-M\u00e1laga, en la Costa del Sol, donde viv\u00ed hasta los 24 a\u00f1os. Desde peque\u00f1a me interesaron tanto la ense\u00f1anza como la inform\u00e1tica. Despu\u00e9s de formarme y trabajar en educaci\u00f3n infantil, en 2020 me mud\u00e9 a Stuttgart. Hoy uno esas experiencias con mi camino hacia el desarrollo web, con inter\u00e9s tanto en frontend como en backend.",
             quote: "Creo que la tecnolog\u00eda tiene su mayor valor cuando se dise\u00f1a pensando en las personas.", timelineTitle: "Mi trayectoria", timelineLabel: "MI RUTA PROFESIONAL",
+            photos: { childhood: "Desde Málaga, siempre mirando al mar.", current: "Y todavía llevo un poquito de él conmigo.", childhoodAlt: "Lorena de pequeña junto al puerto, mirando hacia la derecha", currentAlt: "Lorena en una foto actual, mirando hacia la izquierda" },
             timeline: [
                 { year: "2014\u20132018", title: "Universidad de M\u00e1laga", summary: "Educaci\u00f3n Infantil", detail: "Aqu\u00ed inici\u00e9 mi formaci\u00f3n universitaria y desarroll\u00e9 mi vocaci\u00f3n educativa." },
                 { year: "2020", title: "De M\u00e1laga a Stuttgart", summary: "Una nueva etapa en Alemania", detail: "A los 24 a\u00f1os me mud\u00e9 a Alemania para empezar una nueva etapa en otro pa\u00eds, idioma y cultura." },
@@ -1878,6 +1881,10 @@ let etapaSeleccionada = 0;
 
 function actualizarAbout(copy) {
     const about = copy.about;
+    document.getElementById("about-photo-childhood-caption").textContent = about.photos.childhood;
+    document.getElementById("about-photo-current-caption").textContent = about.photos.current;
+    document.querySelector(".about-photo-childhood img").alt = about.photos.childhoodAlt;
+    document.querySelector(".about-photo-current img").alt = about.photos.currentAlt;
     document.getElementById("about-quote").textContent = about.quote;
     document.getElementById("about-timeline-heading").textContent = about.timelineTitle;
     document.getElementById("about-timeline-label").textContent = about.timelineLabel;

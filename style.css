@@ -388,6 +388,11 @@ button {
 .info-description { max-width: 760px; margin: 20px 0 0; color: #292d32; font-size: 16px; line-height: 1.7; white-space: pre-line; }
 .about-details { display: flex; flex-direction: column; gap: 22px; margin-top: 26px; }
 .about-details[hidden] { display: none; }
+.about-photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.about-photo { min-width: 0; margin: 0; overflow: hidden; border: 1px solid rgba(23,23,23,.17); border-radius: 10px; background: rgba(255,255,255,.72); }
+.about-photo-frame { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; }
+.about-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
+.about-photo figcaption { min-height: 3.6em; padding: 11px 13px 13px; color: #30353a; font-size: 13px; font-weight: 700; line-height: 1.45; }
 .skills-details { margin-top: 24px; }
 .skills-details[hidden] { display: none; }
 .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -857,6 +862,8 @@ button {
 
 @media (max-width: 650px) {
     .about-details { gap: 17px; margin-top: 20px; }
+    .about-photo-pair { gap: 8px; }
+    .about-photo figcaption { min-height: 5.2em; padding: 9px; font-size: 11px; }
     .profile-facts { grid-template-columns: 1fr 1fr; gap: 12px; padding: 13px; }
     .profile-facts div:first-child { grid-column: 1 / -1; }
     .timeline-list, .contribution-grid { grid-template-columns: 1fr; gap: 8px; }

@@ -201,7 +201,7 @@ const poseInicialCamara = {
 };
 const posesCamara = {
     about: { posicion: new THREE.Vector3(7.5, 24.8, 27), enfoque: new THREE.Vector3(-10.5, 2, 5) },
-    skills: { posicion: new THREE.Vector3(25.1596, 23.8, 21.6024), enfoque: new THREE.Vector3(7.1596, 1, -0.3976) },
+    skills: { posicion: new THREE.Vector3(25.4, 24.4, 24.6), enfoque: new THREE.Vector3(7.4, 1.6, 2.6) },
     projects: { posicion: new THREE.Vector3(32.5, 26.3, 13.5), enfoque: new THREE.Vector3(14.5, 3.5, -8.5) },
     contact: { posicion: new THREE.Vector3(6.5, 24.3, 29), enfoque: new THREE.Vector3(-11.5, 1.5, 7) }
 };
@@ -924,71 +924,114 @@ function actualizarZonaClicBocadillo() {
     botonBocadillo.style.height = `${(arriba - abajo) * alto / 2}px`;
 }
 
-// Mostrador SKILLS en primer plano a la derecha del pasillo.
-const grupoSkills = new THREE.Group();
-escena.add(grupoSkills);
-const agregarEscenaAntesSkills = escena.add.bind(escena);
-escena.add = (...objetos) => {
-    const elementosSkills = objetos.filter((objeto) => objeto !== grupoSkills && objeto !== escena);
-    if (elementosSkills.length) grupoSkills.add(...elementosSkills);
-    return escena;
-};
-grupoSkills.position.set(zonasTerminal.skills.x - 8.0, 0, zonasTerminal.skills.z - 3.0);
-const materialFrontalSkills = new THREE.MeshStandardMaterial({ color: "#E95332", roughness: 0.78 });
-const materialMarcoSkills = new THREE.MeshStandardMaterial({ color: "#343434", roughness: 0.62 });
-const geometriaMonitorSkills = new THREE.BoxGeometry(1.68, 1.04, 0.17);
-const geometriaPantallaSkills = new THREE.BoxGeometry(1.52, 0.88, 0.025);
-const geometriaPanelFrontalSkills = new THREE.BoxGeometry(2.12, 0.92, 0.06);
-const geometriaDetalleSkills = new THREE.BoxGeometry(0.48, 0.055, 0.035);
-const geometriaTecladoSkills = new THREE.BoxGeometry(0.82, 0.055, 0.32);
-
-// Zócalo amarillo, cuerpo coral y sobre superior grueso con un pequeño vuelo.
-crearBloque(8.1, 0.28, 2.72, amarillo, 8.0, 0.18, 3.0, false);
-crearBloque(7.5, 1.58, 2.1, coral, 8.0, 1.10, 3.0);
-crearBloque(7.82, 0.24, 2.34, coral, 8.0, 2.01, 3.0);
-
-// Paneles frontales separados y pequeños acentos amarillos, sin recargar el mueble.
-[-2.2, 0, 2.2].forEach((dx) => {
-    const panelFrontal = new THREE.Mesh(geometriaPanelFrontalSkills, materialFrontalSkills);
-    panelFrontal.position.set(8.0 + dx, 1.08, 4.08);
-    panelFrontal.castShadow = true;
-    panelFrontal.receiveShadow = true;
-    escena.add(panelFrontal);
-
-    const detalleFrontal = new THREE.Mesh(geometriaDetalleSkills, amarillo);
-    detalleFrontal.position.set(8.0 + dx, 1.58, 4.13);
-    escena.add(detalleFrontal);
+// SKILLS is a work area with four high tables and two stools at each table.
+const zonaSkills = new THREE.Group();
+escena.add(zonaSkills);
+const maderaMesas = new THREE.MeshStandardMaterial({ color: "#D6A67A", roughness: 0.78 });
+const metalMesas = new THREE.MeshStandardMaterial({ color: "#343840", metalness: 0.46, roughness: 0.52 });
+const asientoTaburete = new THREE.MeshStandardMaterial({ color: "#F8DA3D", roughness: 0.82 });
+const portatilOscuro = new THREE.MeshStandardMaterial({ color: "#333945", roughness: 0.62 });
+const pantallaPortatil = new THREE.MeshStandardMaterial({
+    color: "#91D9E7", emissive: "#2E7D96", emissiveIntensity: 0.22, roughness: 0.35
 });
 
-// Tres estaciones iguales: soporte fino, marco oscuro y pantalla negra orientados a cámara.
-[-2.45, 0, 2.45].forEach((dx) => {
-    const xMonitor = 8.0 + dx;
-    crearBloque(0.12, 0.95, 0.12, hormigon, xMonitor, 2.6025, 2.15);
+function piezaZonaSkills(geometria, material, x, y, z, grupo = zonaSkills) {
+    const pieza = new THREE.Mesh(geometria, material);
+    pieza.position.set(x, y, z);
+    pieza.castShadow = !material.transparent;
+    pieza.receiveShadow = true;
+    grupo.add(pieza);
+    return pieza;
+}
 
-    const grupoMonitorSkills = new THREE.Group();
-    grupoMonitorSkills.position.set(xMonitor, 3.53, 2.15);
-    grupoMonitorSkills.rotation.y = azimutCamara;
+function tramoZonaSkills(desde, hasta, radio, material, grupo) {
+    const inicio = new THREE.Vector3(...desde);
+    const fin = new THREE.Vector3(...hasta);
+    const direccion = fin.clone().sub(inicio);
+    const pieza = piezaZonaSkills(
+        new THREE.CylinderGeometry(radio, radio, direccion.length(), 8),
+        material, 0, 0, 0, grupo
+    );
+    pieza.position.copy(inicio).add(fin).multiplyScalar(0.5);
+    pieza.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direccion.normalize());
+    return pieza;
+}
 
-    const marcoSkills = new THREE.Mesh(geometriaMonitorSkills, materialMarcoSkills);
-    marcoSkills.castShadow = true;
-    marcoSkills.receiveShadow = true;
-    grupoMonitorSkills.add(marcoSkills);
+function crearTabureteSkills(x, z) {
+    piezaZonaSkills(new THREE.CylinderGeometry(0.37, 0.37, 0.12, 10), asientoTaburete, x, 1.39, z);
+    piezaZonaSkills(new THREE.CylinderGeometry(0.08, 0.08, 1.28, 8), metalMesas, x, 0.71, z);
+    piezaZonaSkills(new THREE.CylinderGeometry(0.34, 0.34, 0.07, 10), metalMesas, x, 0.055, z);
+    piezaZonaSkills(new THREE.TorusGeometry(0.24, 0.035, 6, 10), metalMesas, x, 0.52, z)
+        .rotation.x = Math.PI / 2;
+}
 
-    const pantallaSkills = new THREE.Mesh(geometriaPantallaSkills, negro);
-    pantallaSkills.position.z = 0.097;
-    grupoMonitorSkills.add(pantallaSkills);
-    escena.add(grupoMonitorSkills);
+function crearPersonaMesaSkills(x, z, indice, actividad) {
+    const ropa = new THREE.MeshStandardMaterial({
+        color: ["#B95F4A", "#765A9F", "#5C9B89"][indice], roughness: 0.83
+    });
+    const pantalon = new THREE.MeshStandardMaterial({ color: "#3C4652", roughness: 0.9 });
+    const piel = new THREE.MeshStandardMaterial({
+        color: ["#B77755", "#D3A07A", "#94694D"][indice], roughness: 0.88
+    });
+    const cabello = new THREE.MeshStandardMaterial({
+        color: ["#34272C", "#694733", "#29252A"][indice], roughness: 0.9
+    });
+    const persona = new THREE.Group();
+    persona.position.set(x - 1.18, 0, z);
+    persona.rotation.y = -Math.PI / 2;
+    zonaSkills.add(persona);
 
-    // Teclado bajo y plano, colocado sobre la zona de trabajo.
-    const tecladoSkills = new THREE.Mesh(geometriaTecladoSkills, materialMarcoSkills);
-    tecladoSkills.position.set(xMonitor, 2.155, 3.48);
-    tecladoSkills.castShadow = true;
-    escena.add(tecladoSkills);
-});
+    piezaZonaSkills(new THREE.BoxGeometry(0.55, 0.72, 0.34), ropa, 0, 1.98, 0.09, persona);
+    piezaZonaSkills(new THREE.BoxGeometry(0.55, 0.2, 0.4), pantalon, 0, 1.56, 0, persona);
+    piezaZonaSkills(new THREE.BoxGeometry(0.13, 0.15, 0.13), piel, 0, 2.39, 0.05, persona);
+    const cabezaMesa = new THREE.Group();
+    cabezaMesa.position.set(0, 2.63, 0.04);
+    persona.add(cabezaMesa);
+    const rostro = piezaZonaSkills(new THREE.SphereGeometry(0.23, 10, 8), piel, 0, 0, 0, cabezaMesa);
+    rostro.scale.set(0.88, 1.05, 0.87);
+    const pelo = piezaZonaSkills(new THREE.SphereGeometry(0.25, 10, 8), cabello, 0, 0.12, 0.04, cabezaMesa);
+    pelo.scale.set(0.96, 0.58, 0.92);
+    [-0.17, 0.17].forEach((lado) => {
+        tramoZonaSkills([lado, 1.53, -0.04], [lado, 1.26, -0.34], 0.11, pantalon, persona);
+        tramoZonaSkills([lado, 1.26, -0.34], [lado, 0.38, -0.33], 0.085, pantalon, persona);
+        piezaZonaSkills(new THREE.BoxGeometry(0.22, 0.12, 0.34), metalMesas, lado, 0.31, -0.4, persona);
+        tramoZonaSkills([lado * 1.75, 2.19, 0.08], [lado * 0.65, 2.12, -0.62], 0.09, ropa, persona);
+        piezaZonaSkills(new THREE.SphereGeometry(0.075, 8, 6), piel, lado * 0.65, 2.12, -0.62, persona);
+    });
+    if (actividad === "lectura") cabezaMesa.rotation.x = -0.22;
+}
 
-crearPanelTexto("SKILLS", "#171717", "#F8DA3D", 5.8, 0.82, 8.0, 2.7, 4.16, coral, 0);
-escena.add = agregarEscenaAntesSkills;
+function crearMesaSkills(x, z, actividad, indice) {
+    piezaZonaSkills(new THREE.BoxGeometry(1.62, 0.13, 1.22), maderaMesas, x, 2.08, z);
+    [-0.62, 0.62].forEach((dx) => [-0.43, 0.43].forEach((dz) => {
+        piezaZonaSkills(new THREE.BoxGeometry(0.09, 2.0, 0.09), metalMesas, x + dx, 1.01, z + dz);
+    }));
+    crearTabureteSkills(x - 1.18, z);
+    crearTabureteSkills(x + 1.18, z);
+    if (actividad === "libre") return;
 
+    crearPersonaMesaSkills(x, z, indice, actividad);
+    if (actividad === "portatil") {
+        piezaZonaSkills(new THREE.BoxGeometry(0.42, 0.035, 0.62), portatilOscuro, x - 0.26, 2.17, z);
+        piezaZonaSkills(new THREE.BoxGeometry(0.055, 0.51, 0.62), portatilOscuro, x + 0.02, 2.43, z);
+        piezaZonaSkills(new THREE.BoxGeometry(0.012, 0.43, 0.53), pantallaPortatil, x - 0.016, 2.43, z);
+    } else {
+        const libro = new THREE.MeshStandardMaterial({ color: "#F6E6BC", roughness: 0.9 });
+        const cubierta = new THREE.MeshStandardMaterial({ color: "#C95F50", roughness: 0.84 });
+        piezaZonaSkills(new THREE.BoxGeometry(0.43, 0.04, 0.59), cubierta, x - 0.22, 2.17, z);
+        [-0.15, 0.15].forEach((dz) => {
+            piezaZonaSkills(new THREE.BoxGeometry(0.39, 0.015, 0.27), libro, x - 0.22, 2.2, z + dz);
+        });
+    }
+}
+
+crearMesaSkills(5.8, 1.5, "portatil", 0);
+crearMesaSkills(9.4, 1.5, "portatil", 1);
+crearMesaSkills(5.8, 4.2, "lectura", 2);
+crearMesaSkills(9.4, 4.2, "libre", 3);
+crearBloque(0.1, 3.6, 0.1, metalMesas, 5.5, 1.83, 0.05);
+crearBloque(0.1, 3.6, 0.1, metalMesas, 9.7, 1.83, 0.05);
+crearPanelTexto("SKILLS", "#171717", "#F8DA3D", 4.8, 0.68, 7.6, 3.85, 0.05, coral, 0);
 // PROJECTS y espacios reservados para tienda y café en el ala derecha.
 crearPanelTexto("PROJECTS", "#F9F4EC", "#171717", 5.7, 0.9, 14.3, 4.75, -11.45, hormigon, 0);
 [-7.0, -5.0, -3.0].forEach((z, indice) => {

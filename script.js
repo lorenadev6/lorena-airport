@@ -600,6 +600,7 @@ piezaEmpleada(new THREE.BoxGeometry(0.16, 0.54, 0.045), camisaCheckin, 0, 1.8, 0
 piezaEmpleada(new THREE.BoxGeometry(0.13, 0.2, 0.05), coral, 0, 1.95, 0.24);
 
 const cabezaCheckin = new THREE.Group();
+cabezaCheckin.name = "cabezaCheckin";
 cabezaCheckin.position.set(0, 2.42, 0);
 empleadaCheckin.add(cabezaCheckin);
 const rostroCheckin = piezaEmpleada(new THREE.SphereGeometry(0.27, 12, 10), pielCheckin, 0, 0, 0, cabezaCheckin);
@@ -611,11 +612,25 @@ piezaEmpleada(new THREE.BoxGeometry(0.18, 0.48, 0.14), peloCheckin, -0.17, -0.2,
 tramoEmpleada([0.38, 1.93, 0], [0.45, 1.48, 0.19], 0.115, uniformeCheckin);
 tramoEmpleada([0.45, 1.48, 0.19], [0.19, 1.43, 0.47], 0.085, pielCheckin);
 const brazoCheckin = new THREE.Group();
+brazoCheckin.name = "brazoCheckin";
 brazoCheckin.position.set(-0.38, 1.94, 0);
 empleadaCheckin.add(brazoCheckin);
 tramoEmpleada([0, 0, 0], [-0.08, -0.46, 0.18], 0.115, uniformeCheckin, brazoCheckin);
 tramoEmpleada([-0.08, -0.46, 0.18], [0.12, -0.53, 0.46], 0.085, pielCheckin, brazoCheckin);
 piezaEmpleada(new THREE.SphereGeometry(0.095, 8, 6), pielCheckin, 0.12, -0.53, 0.46, brazoCheckin);
+
+// The same uniform connects both desks; the second agent has different hair.
+const segundaEmpleadaCheckin = empleadaCheckin.clone(true);
+segundaEmpleadaCheckin.position.set(-3.88, 0, -7.1);
+segundaEmpleadaCheckin.rotation.y = -0.1;
+const peloSegundaEmpleada = peloCheckin.clone();
+peloSegundaEmpleada.color.set("#604437");
+segundaEmpleadaCheckin.traverse((pieza) => {
+    if (pieza.isMesh && pieza.material === peloCheckin) pieza.material = peloSegundaEmpleada;
+});
+escena.add(segundaEmpleadaCheckin);
+const cabezaSegundaEmpleada = segundaEmpleadaCheckin.getObjectByName("cabezaCheckin");
+const brazoSegundaEmpleada = segundaEmpleadaCheckin.getObjectByName("brazoCheckin");
 const movimientoReducidoCheckin = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 crearPanelTexto("CHECK-IN", "#171717", "#FFFFFF", 7.0, 0.9, -8.5, 3.95, -8.8, null, 0);
@@ -1325,9 +1340,13 @@ function animar() {
     if (!movimientoReducidoCheckin.matches) {
         brazoCheckin.rotation.x = Math.sin(tiempo * 0.0014) * 0.09;
         cabezaCheckin.rotation.y = Math.sin(tiempo * 0.0007) * 0.06;
+        brazoSegundaEmpleada.rotation.x = Math.sin(tiempo * 0.0012 + 1.8) * 0.09;
+        cabezaSegundaEmpleada.rotation.y = Math.sin(tiempo * 0.0008 + 1.2) * 0.06;
     } else {
         brazoCheckin.rotation.x = 0;
         cabezaCheckin.rotation.y = 0;
+        brazoSegundaEmpleada.rotation.x = 0;
+        cabezaSegundaEmpleada.rotation.y = 0;
     }
     if (transicionCamara) {
         const progreso = Math.min(

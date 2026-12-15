@@ -528,7 +528,7 @@ puntosTrenAvion.forEach(({ x, z }) => {
 
 // Otro avión visible en la zona derecha de la plataforma, junto al ala de proyectos.
 const segundoAvionExterior = avionExterior.clone(true);
-segundoAvionExterior.position.set(11.1, 0.1, -21.5);
+segundoAvionExterior.position.set(7.5, 0.1, -25.6);
 segundoAvionExterior.scale.setScalar(0.8);
 escena.add(segundoAvionExterior);
 

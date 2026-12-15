@@ -1439,8 +1439,54 @@ function crearPersonaTerminal(padre, posicion, opciones) {
     } else if (opciones.rol === "viajero") {
         pieza(0.13, 0.67, 0.12, detalle, -0.21, 1.48, -0.21); // tira de mochila
         pieza(0.42, 0.64, 0.18, detalle, 0, 1.48, -0.29);
+    } else if (opciones.rol === "expendedora") {
+        brazos[1].rotation.x = -0.58;
     }
     return { persona, brazos, piernas };
+}
+
+function crearClienteCafe(padre, x, z) {
+    const cliente = new THREE.Group();
+    cliente.position.set(x, 0, z);
+    cliente.rotation.y = Math.PI; // sentado frente a la mesa
+    padre.add(cliente);
+    const material = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
+    const piel = material("#C48F6F");
+    const jersey = material("#725FA1");
+    const pantalon = material("#39495B");
+    const cabello = material("#3B302B");
+    const taza = material("#FFF9EF");
+    const cafe = material("#69432F");
+    const pieza = (ancho, alto, fondo, mat, xP, yP, zP, grupo = cliente) =>
+        crearCajaControl(grupo, ancho, alto, fondo, mat, xP, yP, zP);
+
+    pieza(0.57, 0.13, 0.52, pantalon, 0, 0.59, -0.05);
+    pieza(0.52, 0.65, 0.34, jersey, 0, 1.06, 0);
+    pieza(0.14, 0.15, 0.14, piel, 0, 1.47, 0);
+    const cabeza = new THREE.Mesh(new THREE.SphereGeometry(0.23, 10, 8), piel);
+    cabeza.position.set(0, 1.72, 0.02);
+    cabeza.scale.set(0.9, 1.04, 0.9);
+    cabeza.castShadow = true;
+    cliente.add(cabeza);
+    const pelo = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), cabello);
+    pelo.position.set(0, 1.84, -0.04);
+    pelo.scale.set(1, 0.6, 0.94);
+    pelo.castShadow = true;
+    cliente.add(pelo);
+    [-0.16, 0.16].forEach((lado) => {
+        crearTramoHumano(cliente, [lado, 0.57, 0.08], [lado, 0.42, 0.37], 0.095, pantalon);
+        crearTramoHumano(cliente, [lado, 0.42, 0.37], [lado, 0.14, 0.38], 0.08, pantalon);
+        pieza(0.21, 0.12, 0.32, cabello, lado, 0.1, 0.47);
+    });
+    crearTramoHumano(cliente, [-0.29, 1.31, 0], [-0.29, 0.96, 0.27], 0.09, jersey);
+    const brazoTaza = new THREE.Group();
+    brazoTaza.position.set(0.29, 1.33, 0.02);
+    cliente.add(brazoTaza);
+    crearTramoHumano(brazoTaza, [0, 0, 0], [0.02, -0.2, 0.25], 0.09, jersey);
+    crearTramoHumano(brazoTaza, [0.02, -0.2, 0.25], [0.01, -0.28, 0.39], 0.07, piel);
+    pieza(0.16, 0.17, 0.15, taza, 0.01, -0.19, 0.43, brazoTaza);
+    pieza(0.14, 0.012, 0.13, cafe, 0.01, -0.1, 0.43, brazoTaza);
+    return brazoTaza;
 }
 
 const arcoSeguridadX = 3.4;
@@ -1602,6 +1648,84 @@ const viajeroControl = crearPersonaTerminal(grupoControlSeguridad, [arcoSegurida
     rol: "viajero", escala: 0.78, rotacion: 0.12,
     piel: "#B77C5D", pelo: "#302D31", ropa: "#B46A91", pantalon: "#414C62", detalle: "#7C7355"
 });
+const clienteExpendedora = crearPersonaTerminal(escena, [6.7, 0, -8.37], {
+    rol: "expendedora", escala: 0.9, rotacion: Math.PI,
+    piel: "#9A684E", pelo: "#272630", ropa: "#C2A551", pantalon: "#38475A", detalle: "#C2A551"
+});
+// Dos sillones reclinables delante de las máquinas, con respaldo inclinado y reposapiés.
+function crearSillonReclinable(x, z, colorTapizado) {
+    const sillon = new THREE.Group();
+    sillon.position.set(x, 0, z);
+    escena.add(sillon);
+    const tapizado = new THREE.MeshStandardMaterial({ color: colorTapizado, roughness: 0.92 });
+    const estructura = new THREE.MeshStandardMaterial({ color: "#454D56", metalness: 0.18, roughness: 0.7 });
+    const cojin = new THREE.MeshStandardMaterial({ color: "#E7DDD0", roughness: 0.95 });
+    const pieza = (ancho, alto, fondo, material, px, py, pz) =>
+        crearCajaControl(sillon, ancho, alto, fondo, material, px, py, pz);
+
+    pieza(1.04, 0.15, 1.22, tapizado, 0, 0.49, 0);
+    const respaldo = pieza(1.04, 0.14, 1.18, tapizado, 0, 0.86, -0.76);
+    respaldo.rotation.x = 0.87;
+    const almohada = pieza(0.68, 0.09, 0.27, cojin, 0, 1.14, -1.02);
+    almohada.rotation.x = 0.87;
+    pieza(0.9, 0.12, 1.04, tapizado, 0, 0.39, 1.02);
+    [-0.59, 0.59].forEach((lado) => {
+        pieza(0.11, 0.13, 1.9, estructura, lado, 0.42, 0.32);
+        pieza(0.13, 0.12, 0.9, estructura, lado, 0.75, -0.12);
+        [-0.81, 1.15].forEach((profundidad) => {
+            pieza(0.11, 0.31, 0.11, estructura, lado, 0.21, profundidad);
+        });
+    });
+    return sillon;
+}
+
+function crearPersonaTumbada(sillon, colores, peloRecogido = false) {
+    const persona = new THREE.Group();
+    sillon.add(persona);
+    const material = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.9 });
+    const piel = material(colores.piel);
+    const cabello = material(colores.pelo);
+    const ropa = material(colores.ropa);
+    const pantalon = material(colores.pantalon);
+    const zapatos = material("#343741");
+    const pieza = (ancho, alto, fondo, mat, x, y, z) =>
+        crearCajaControl(persona, ancho, alto, fondo, mat, x, y, z);
+
+    const torso = pieza(0.53, 0.2, 0.85, ropa, 0, 0.88, -0.65);
+    torso.rotation.x = 0.87;
+    pieza(0.5, 0.19, 0.36, pantalon, 0, 0.58, -0.1);
+    const rostro = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), piel);
+    rostro.position.set(0, 1.32, -1.05);
+    rostro.scale.set(0.91, 1.02, 0.88);
+    rostro.castShadow = true;
+    rostro.receiveShadow = true;
+    persona.add(rostro);
+    const pelo = new THREE.Mesh(new THREE.SphereGeometry(0.21, 10, 8), cabello);
+    pelo.position.set(0, 1.4, -1.12);
+    pelo.scale.set(1, 0.62, 0.96);
+    pelo.castShadow = true;
+    persona.add(pelo);
+    if (peloRecogido) {
+        const moño = new THREE.Mesh(new THREE.SphereGeometry(0.105, 8, 6), cabello);
+        moño.position.set(0, 1.41, -1.29);
+        moño.castShadow = true;
+        persona.add(moño);
+    }
+    [-0.14, 0.14].forEach((lado) => {
+        crearTramoHumano(persona, [lado, 0.56, 0.02], [lado, 0.5, 0.58], 0.095, pantalon);
+        crearTramoHumano(persona, [lado, 0.5, 0.58], [lado, 0.47, 1.19], 0.077, pantalon);
+        pieza(0.22, 0.13, 0.33, zapatos, lado, 0.42, 1.34);
+        crearTramoHumano(persona, [lado * 2.2, 1.04, -0.81], [lado * 2.8, 0.65, -0.35], 0.08, ropa);
+        crearTramoHumano(persona, [lado * 2.8, 0.65, -0.35], [lado * 2.8, 0.62, 0.1], 0.065, piel);
+    });
+}
+crearPersonaTumbada(crearSillonReclinable(5.15, -5.9, "#518D91"), {
+    piel: "#B77C5D", pelo: "#3B2929", ropa: "#E6A553", pantalon: "#34485C"
+}, true);
+crearPersonaTumbada(crearSillonReclinable(8.35, -5.9, "#7F789D"), {
+    piel: "#D6A27D", pelo: "#574536", ropa: "#6E8D73", pantalon: "#4E435D"
+});
+const brazoClienteCafe = crearClienteCafe(cafeGroup, cafeX + 0.9, cafeZ + 2.18 + 0.56);
 
 crearBloque(20, 0.045, 0.16, amarillo, 0, 0.025, 14.2, false);
 
@@ -1681,6 +1805,7 @@ function animar() {
         viajeroControl.piernas[1].rotation.x = -pasoControl * 0.22;
         viajeroControl.brazos[0].rotation.x = -pasoControl * 0.14;
         viajeroControl.brazos[1].rotation.x = pasoControl * 0.14;
+        brazoClienteCafe.rotation.x = -0.55 - (Math.sin(tiempo * 0.0015) + 1) * 0.28;
         brazoSaludo.rotation.z = Math.sin(tiempo * 0.0015) * 0.07;
         brazoCheckin.rotation.x = Math.sin(tiempo * 0.0014) * 0.09;
         cabezaCheckin.rotation.y = Math.sin(tiempo * 0.0007) * 0.06;
@@ -1694,6 +1819,7 @@ function animar() {
         viajeroControl.persona.position.z = arcoSeguridadZ;
         viajeroControl.piernas.forEach((pierna) => { pierna.rotation.x = 0; });
         viajeroControl.brazos.forEach((brazo) => { brazo.rotation.x = 0; });
+        brazoClienteCafe.rotation.x = -0.55;
         brazoSaludo.rotation.z = 0;
         brazoCheckin.rotation.x = 0;
         cabezaCheckin.rotation.y = 0;

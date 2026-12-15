@@ -526,6 +526,12 @@ puntosTrenAvion.forEach(({ x, z }) => {
     avionExterior.add(ruedaAvion);
 });
 
+// Otro avión visible en la zona derecha de la plataforma, junto al ala de proyectos.
+const segundoAvionExterior = avionExterior.clone(true);
+segundoAvionExterior.position.set(11.1, 0.1, -21.5);
+segundoAvionExterior.scale.setScalar(0.8);
+escena.add(segundoAvionExterior);
+
 // Pantalla ancha de salidas en la pared posterior.
 crearBloque(12.8, 4.6, 0.5, negro, zonasTerminal.departures.x, 4.95, zonasTerminal.departures.z);
 

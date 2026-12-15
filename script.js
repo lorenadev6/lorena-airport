@@ -554,6 +554,70 @@ const geometriaCristalMonitor = new THREE.BoxGeometry(1.52, 0.95, 0.035);
     grupoMonitor.add(cristalMonitor);
     escena.add(grupoMonitor);
 });
+
+// A check-in agent stands behind the left counter, closer to the CHECK-IN sign.
+const empleadaCheckin = new THREE.Group();
+empleadaCheckin.position.set(-10.75, 0, -7.1);
+empleadaCheckin.rotation.y = 0.18;
+escena.add(empleadaCheckin);
+
+const uniformeCheckin = new THREE.MeshStandardMaterial({ color: "#18745D", roughness: 0.8 });
+const pantalonCheckin = new THREE.MeshStandardMaterial({ color: "#293A35", roughness: 0.88 });
+const pielCheckin = new THREE.MeshStandardMaterial({ color: "#B97855", roughness: 0.9 });
+const peloCheckin = new THREE.MeshStandardMaterial({ color: "#322630", roughness: 0.94 });
+const camisaCheckin = new THREE.MeshStandardMaterial({ color: "#F9F4EC", roughness: 0.85 });
+
+function piezaEmpleada(geometria, material, x, y, z, grupo = empleadaCheckin) {
+    const pieza = new THREE.Mesh(geometria, material);
+    pieza.position.set(x, y, z);
+    pieza.castShadow = true;
+    pieza.receiveShadow = true;
+    grupo.add(pieza);
+    return pieza;
+}
+
+function tramoEmpleada(inicio, fin, radio, material, grupo = empleadaCheckin) {
+    const desde = new THREE.Vector3(...inicio);
+    const hasta = new THREE.Vector3(...fin);
+    const direccion = hasta.clone().sub(desde);
+    const tramo = piezaEmpleada(
+        new THREE.CylinderGeometry(radio * 0.9, radio, direccion.length(), 8),
+        material, 0, 0, 0, grupo
+    );
+    tramo.position.copy(desde).add(hasta).multiplyScalar(0.5);
+    tramo.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direccion.normalize());
+    return tramo;
+}
+
+// Feet and trousers emerge below the desk; the jacket and head stay above it.
+[-0.18, 0.18].forEach((lado) => {
+    piezaEmpleada(new THREE.BoxGeometry(0.23, 0.93, 0.26), pantalonCheckin, lado, 0.66, 0);
+    piezaEmpleada(new THREE.BoxGeometry(0.27, 0.14, 0.42), pantalonCheckin, lado, 0.12, 0.1);
+});
+piezaEmpleada(new THREE.BoxGeometry(0.68, 0.87, 0.36), uniformeCheckin, 0, 1.58, 0);
+piezaEmpleada(new THREE.BoxGeometry(0.18, 0.22, 0.18), pielCheckin, 0, 2.12, 0.015);
+piezaEmpleada(new THREE.BoxGeometry(0.16, 0.54, 0.045), camisaCheckin, 0, 1.8, 0.205);
+piezaEmpleada(new THREE.BoxGeometry(0.13, 0.2, 0.05), coral, 0, 1.95, 0.24);
+
+const cabezaCheckin = new THREE.Group();
+cabezaCheckin.position.set(0, 2.42, 0);
+empleadaCheckin.add(cabezaCheckin);
+const rostroCheckin = piezaEmpleada(new THREE.SphereGeometry(0.27, 12, 10), pielCheckin, 0, 0, 0, cabezaCheckin);
+rostroCheckin.scale.set(0.88, 1.08, 0.86);
+const cabelloCheckin = piezaEmpleada(new THREE.SphereGeometry(0.29, 12, 9), peloCheckin, 0, 0.115, -0.045, cabezaCheckin);
+cabelloCheckin.scale.set(0.98, 0.68, 0.94);
+piezaEmpleada(new THREE.BoxGeometry(0.18, 0.48, 0.14), peloCheckin, -0.17, -0.2, -0.16, cabezaCheckin);
+
+tramoEmpleada([0.38, 1.93, 0], [0.45, 1.48, 0.19], 0.115, uniformeCheckin);
+tramoEmpleada([0.45, 1.48, 0.19], [0.19, 1.43, 0.47], 0.085, pielCheckin);
+const brazoCheckin = new THREE.Group();
+brazoCheckin.position.set(-0.38, 1.94, 0);
+empleadaCheckin.add(brazoCheckin);
+tramoEmpleada([0, 0, 0], [-0.08, -0.46, 0.18], 0.115, uniformeCheckin, brazoCheckin);
+tramoEmpleada([-0.08, -0.46, 0.18], [0.12, -0.53, 0.46], 0.085, pielCheckin, brazoCheckin);
+piezaEmpleada(new THREE.SphereGeometry(0.095, 8, 6), pielCheckin, 0.12, -0.53, 0.46, brazoCheckin);
+const movimientoReducidoCheckin = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 crearPanelTexto("CHECK-IN", "#171717", "#FFFFFF", 7.0, 0.9, -8.5, 3.95, -8.8, null, 0);
 
 // GATE A1 y la espera ocupan el ala izquierda; el vano conserva una vista abierta.
@@ -1257,9 +1321,17 @@ renderizador.domElement.addEventListener("click", (evento) => {
 
 function animar() {
     requestAnimationFrame(animar);
+    const tiempo = performance.now();
+    if (!movimientoReducidoCheckin.matches) {
+        brazoCheckin.rotation.x = Math.sin(tiempo * 0.0014) * 0.09;
+        cabezaCheckin.rotation.y = Math.sin(tiempo * 0.0007) * 0.06;
+    } else {
+        brazoCheckin.rotation.x = 0;
+        cabezaCheckin.rotation.y = 0;
+    }
     if (transicionCamara) {
         const progreso = Math.min(
-            (performance.now() - transicionCamara.inicio) / duracionMovimientoCamara,
+            (tiempo - transicionCamara.inicio) / duracionMovimientoCamara,
             1
         );
         const suavizado = progreso * progreso * (3 - 2 * progreso);

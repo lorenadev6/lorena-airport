@@ -656,6 +656,8 @@ const materialViajera = new THREE.MeshBasicMaterial({
 const viajera = new THREE.Mesh(new THREE.PlaneGeometry(2.895, 4.35), materialViajera);
 viajera.position.set(-5.5, 2.175, 2.5);
 orientarHaciaCamara(viajera);
+// Let the directional light project the PNG silhouette onto the terminal floor.
+viajera.castShadow = true;
 viajera.renderOrder = 1;
 escena.add(viajera);
 

@@ -1077,3 +1077,76 @@ button {
     body:not(.has-destination) .hero-intro { margin-top: 12px; }
     .hero-hint { margin-top: 12px; }
 }
+
+.airport-tour { display: none; }
+
+@media (max-width: 650px) {
+    #escenario-3d {
+        position: relative;
+        inset: auto;
+        height: clamp(390px, 58dvh, 560px);
+        touch-action: pan-y;
+    }
+    #escenario-3d canvas { touch-action: pan-y; }
+    .airport-tour {
+        position: absolute;
+        z-index: 1;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: block;
+        padding: 28px 10px 10px;
+        background: linear-gradient(transparent, rgba(23, 23, 23, .72));
+        pointer-events: none;
+    }
+    .airport-tour-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+        pointer-events: auto;
+    }
+    .airport-tour button {
+        min-width: 0;
+        width: 100%;
+        min-height: 42px;
+        padding: 7px 4px;
+        border: 2px solid var(--negro);
+        border-radius: 6px;
+        color: var(--negro);
+        background: var(--blanco);
+        box-shadow: 2px 2px 0 var(--negro);
+        font-size: clamp(11px, 3vw, 13px);
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+    .airport-tour button[aria-pressed="true"] { background: var(--amarillo); }
+    .airport-tour button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+    .airport-tour-hint {
+        margin: 3px 0 0;
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: center;
+    }
+    .interface-layer {
+        position: relative;
+        inset: auto;
+        min-height: 0;
+        padding: 14px 12px 24px;
+        background: var(--blanco);
+    }
+    .brand { position: relative; top: auto; left: auto; }
+    .language-switch { top: 14px; right: 12px; }
+    main { flex: none; }
+    .hero-copy,
+    .has-destination .hero-copy,
+    body:not(.has-destination) .hero-copy {
+        width: 100%;
+        margin: 24px 0 20px;
+        padding: 12px;
+    }
+    .hero-copy h1 { font-size: clamp(36px, 10vw, 48px); }
+    .departures-panel { margin: 0; }
+    .welcome-bubble-trigger { display: none; }
+}

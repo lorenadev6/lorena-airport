@@ -202,6 +202,28 @@ const poseInicialCamara = {
     posicion: camara.position.clone(),
     enfoque: enfoqueCamara.clone()
 };
+const vistaRecorridoMovil = window.matchMedia("(max-width: 650px)");
+const recorridosMovil = {
+    general: { x: 0, z: -2, altura: 22 },
+    checkin: { x: -8, z: -6, altura: 11.5 },
+    waiting: { x: -8, z: 5, altura: 11.5 },
+    work: { x: 7, z: -2, altura: 11.5 },
+    cafe: { x: 11, z: 9, altura: 11.5 },
+    runway: { x: 0, z: -22, altura: 16 }
+};
+let recorridoActual = "general";
+let alturaVistaActual = alturaVista;
+if (vistaRecorridoMovil.matches) {
+    enfoqueCamara.set(0, 2.4, recorridosMovil.general.z);
+    camara.position.copy(poseInicialCamara.posicion).add(enfoqueCamara).sub(poseInicialCamara.enfoque);
+    camara.lookAt(enfoqueCamara);
+    alturaVistaActual = recorridosMovil.general.altura;
+    camara.left = -alturaVistaActual * proporcionInicial;
+    camara.right = alturaVistaActual * proporcionInicial;
+    camara.top = alturaVistaActual;
+    camara.bottom = -alturaVistaActual;
+    camara.updateProjectionMatrix();
+}
 const posesCamara = {
     about: { posicion: new THREE.Vector3(7.5, 24.8, 27), enfoque: new THREE.Vector3(-10.5, 2, 5) },
     skills: { posicion: new THREE.Vector3(25.4, 24.4, 24.6), enfoque: new THREE.Vector3(7.4, 1.6, 2.6) },
@@ -225,8 +247,31 @@ function moverCamara(destino) {
         posicionInicio: camara.position.clone(),
         posicionFin: poseDestino.posicion.clone(),
         enfoqueInicio: enfoqueCamara.clone(),
-        enfoqueFin: poseDestino.enfoque.clone()
+        enfoqueFin: poseDestino.enfoque.clone(),
+        alturaInicio: alturaVistaActual,
+        alturaFin: calcularAlturaVista(contenedor.clientWidth / contenedor.clientHeight)
     };
+}
+
+function moverRecorridoMovil(destino) {
+    const recorrido = recorridosMovil[destino];
+    if (!recorrido || !vistaRecorridoMovil.matches) return;
+    const enfoque = new THREE.Vector3(recorrido.x, 2.4, recorrido.z);
+    const desplazamiento = poseInicialCamara.posicion.clone().sub(poseInicialCamara.enfoque);
+    transicionCamara = {
+        destino: `tour-${destino}`,
+        inicio: performance.now(),
+        posicionInicio: camara.position.clone(),
+        posicionFin: enfoque.clone().add(desplazamiento),
+        enfoqueInicio: enfoqueCamara.clone(),
+        enfoqueFin: enfoque,
+        alturaInicio: alturaVistaActual,
+        alturaFin: recorrido.altura
+    };
+    recorridoActual = destino;
+    document.querySelectorAll("[data-tour]").forEach((boton) => {
+        boton.setAttribute("aria-pressed", String(boton.dataset.tour === destino));
+    });
 }
 
 const renderizador = new THREE.WebGLRenderer({ antialias: true, alpha: false });
@@ -1844,7 +1889,35 @@ escena.add(pantalla);
 
 const raycaster = new THREE.Raycaster();
 const raton = new THREE.Vector2();
+let inicioArrastre = null;
+let seArrastroEscena = false;
+renderizador.domElement.addEventListener("pointerdown", (evento) => {
+    if (!vistaRecorridoMovil.matches || evento.pointerType === "mouse") return;
+    inicioArrastre = { id: evento.pointerId, x: evento.clientX, ultimoX: evento.clientX };
+    seArrastroEscena = false;
+});
+renderizador.domElement.addEventListener("pointermove", (evento) => {
+    if (!inicioArrastre || evento.pointerId !== inicioArrastre.id) return;
+    const diferencia = evento.clientX - inicioArrastre.ultimoX;
+    inicioArrastre.ultimoX = evento.clientX;
+    if (Math.abs(evento.clientX - inicioArrastre.x) < 6 && !seArrastroEscena) return;
+    seArrastroEscena = true;
+    transicionCamara = null;
+    const derecha = new THREE.Vector3().setFromMatrixColumn(camara.matrixWorld, 0);
+    derecha.y = 0;
+    derecha.normalize().multiplyScalar(-diferencia * (camara.right - camara.left) / contenedor.clientWidth);
+    const siguienteX = THREE.MathUtils.clamp(enfoqueCamara.x + derecha.x, -19, 19);
+    const siguienteZ = THREE.MathUtils.clamp(enfoqueCamara.z + derecha.z, -28, 15);
+    const movimiento = new THREE.Vector3(siguienteX - enfoqueCamara.x, 0, siguienteZ - enfoqueCamara.z);
+    enfoqueCamara.add(movimiento);
+    camara.position.add(movimiento);
+    camara.lookAt(enfoqueCamara);
+    document.querySelectorAll("[data-tour]").forEach((boton) => boton.setAttribute("aria-pressed", "false"));
+});
+renderizador.domElement.addEventListener("pointerup", () => { inicioArrastre = null; });
+renderizador.domElement.addEventListener("pointercancel", () => { inicioArrastre = null; });
 renderizador.domElement.addEventListener("click", (evento) => {
+    if (seArrastroEscena) { seArrastroEscena = false; return; }
     const rect = renderizador.domElement.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     raton.x = ((evento.clientX - rect.left) / rect.width) * 2 - 1;
@@ -1916,6 +1989,17 @@ function animar() {
             transicionCamara.enfoqueFin,
             suavizado
         );
+        alturaVistaActual = THREE.MathUtils.lerp(
+            transicionCamara.alturaInicio,
+            transicionCamara.alturaFin,
+            suavizado
+        );
+        const proporcion = contenedor.clientWidth / contenedor.clientHeight;
+        camara.left = -alturaVistaActual * proporcion;
+        camara.right = alturaVistaActual * proporcion;
+        camara.top = alturaVistaActual;
+        camara.bottom = -alturaVistaActual;
+        camara.updateProjectionMatrix();
         camara.lookAt(enfoqueCamara);
         if (progreso === 1) {
             destinoCamaraActual = transicionCamara.destino;
@@ -1936,6 +2020,12 @@ const botonCerrar = document.getElementById("cerrar-informacion");
 const panelDeparturesHTML = document.getElementById("departures");
 const botonesDestino = document.querySelectorAll("[data-destino]");
 const botonesIdioma = document.querySelectorAll("[data-idioma]");
+const botonesRecorrido = document.querySelectorAll("[data-tour]");
+const textosRecorrido = {
+    de: { labels: ["Übersicht", "Check-in", "Warten", "Tische", "Café", "Rollfeld"], hint: "Zum Erkunden wischen", navigation: "Flughafen erkunden" },
+    en: { labels: ["Overview", "Check-in", "Waiting", "Tables", "Café", "Runway"], hint: "Swipe to explore", navigation: "Explore the airport" },
+    es: { labels: ["Panorama", "Check-in", "Espera", "Mesas", "Cafetería", "Pista"], hint: "Desliza para explorar", navigation: "Recorrido por el aeropuerto" }
+};
 const panelDetallesAbout = document.getElementById("about-details");
 const panelDetallesSkills = document.getElementById("skills-details");
 const panelDetallesProjects = document.getElementById("projects-details");
@@ -2186,6 +2276,11 @@ function actualizarIdioma(idioma) {
     botonesIdioma.forEach((boton) => {
         boton.setAttribute("aria-pressed", String(boton.dataset.idioma === idioma));
     });
+    botonesRecorrido.forEach((boton, indice) => {
+        boton.textContent = textosRecorrido[idioma].labels[indice];
+    });
+    document.querySelector(".airport-tour").setAttribute("aria-label", textosRecorrido[idioma].navigation);
+    document.querySelector(".airport-tour-hint").textContent = textosRecorrido[idioma].hint;
     dibujarPanelSalidas(idioma);
     actualizarContenidoDestino();
 }
@@ -2205,7 +2300,7 @@ function mostrarDestino(destino) {
         if (boton.dataset.destino === destino) boton.setAttribute("aria-current", "true");
         else boton.removeAttribute("aria-current");
     });
-    moverCamara(destino === "welcome" ? "inicio" : destino);
+    if (!vistaRecorridoMovil.matches) moverCamara(destino === "welcome" ? "inicio" : destino);
     if (primeraApertura) requestAnimationFrame(() => informacion.focus({ preventScroll: true }));
 }
 
@@ -2216,7 +2311,7 @@ function cerrarDestino() {
     document.body.classList.remove("has-destination");
     panelDeparturesHTML.inert = false;
     botonesDestino.forEach((boton) => boton.removeAttribute("aria-current"));
-    moverCamara("inicio");
+    if (!vistaRecorridoMovil.matches) moverCamara("inicio");
     temporizadorCierre = window.setTimeout(() => {
         informacion.hidden = true;
         informacion.classList.remove("is-closing");
@@ -2231,6 +2326,9 @@ botonesDestino.forEach((boton) => {
 botonBocadillo.addEventListener("click", () => mostrarDestino("welcome"));
 botonesIdioma.forEach((boton) => {
     boton.addEventListener("click", () => actualizarIdioma(boton.dataset.idioma));
+});
+botonesRecorrido.forEach((boton) => {
+    boton.addEventListener("click", () => moverRecorridoMovil(boton.dataset.tour));
 });
 botonVolver.addEventListener("click", cerrarDestino);
 botonCerrar.addEventListener("click", cerrarDestino);
@@ -2261,11 +2359,25 @@ window.addEventListener("keydown", (evento) => {
     if (evento.key === "Escape" && destinoSeleccionado) cerrarDestino();
 });
 
+let modoMovilAnterior = vistaRecorridoMovil.matches;
 window.addEventListener("resize", () => {
     const nuevoAncho = contenedor.clientWidth;
     const nuevoAlto = contenedor.clientHeight;
     const proporcion = nuevoAncho / nuevoAlto;
-    const nuevaAlturaVista = calcularAlturaVista(proporcion);
+    if (modoMovilAnterior !== vistaRecorridoMovil.matches) {
+        transicionCamara = null;
+        if (vistaRecorridoMovil.matches) {
+            moverRecorridoMovil(recorridoActual);
+        } else {
+            enfoqueCamara.copy(poseInicialCamara.enfoque);
+            camara.position.copy(poseInicialCamara.posicion);
+            camara.lookAt(enfoqueCamara);
+            alturaVistaActual = calcularAlturaVista(proporcion);
+            destinoCamaraActual = "inicio";
+        }
+        modoMovilAnterior = vistaRecorridoMovil.matches;
+    }
+    const nuevaAlturaVista = vistaRecorridoMovil.matches ? alturaVistaActual : calcularAlturaVista(proporcion);
     camara.left = -nuevaAlturaVista * proporcion;
     camara.right = nuevaAlturaVista * proporcion;
     camara.top = nuevaAlturaVista;

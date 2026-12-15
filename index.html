@@ -8,7 +8,19 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="escenario-3d" aria-label="Isometric airport terminal"></div>
+    <div id="escenario-3d" aria-label="Isometric airport terminal">
+        <nav class="airport-tour" aria-label="Recorrido por el aeropuerto">
+            <div class="airport-tour-buttons">
+                <button type="button" data-tour="general" aria-pressed="true">Panorama</button>
+                <button type="button" data-tour="checkin">Check-in</button>
+                <button type="button" data-tour="waiting">Espera</button>
+                <button type="button" data-tour="work">Mesas</button>
+                <button type="button" data-tour="cafe">Café</button>
+                <button type="button" data-tour="runway">Pista</button>
+            </div>
+            <p class="airport-tour-hint">Desliza para explorar</p>
+        </nav>
+    </div>
     <div class="interface-layer">
         <button id="welcome-bubble-trigger" class="welcome-bubble-trigger" type="button" aria-label="Abrir mensaje de bienvenida"></button>
         <header class="brand" aria-label="Lorena Airport">

@@ -709,13 +709,112 @@ function crearFilaAsientos(centroFila, plazas = 4) {
         crearPiezaAsiento(0.1, 0.43, 0.1, metalAsientos, localX, 1.08, 0);
         crearPiezaAsiento(0.15, 0.12, 0.78, metalAsientos, localX, 1.34, 0);
     }
+    return grupoFila;
 }
 
-crearFilaAsientos(centroPrimeraFila, 4);
-crearFilaAsientos(
+const filaTrasera = crearFilaAsientos(centroPrimeraFila, 4);
+const filaDelantera = crearFilaAsientos(
     centroPrimeraFila.clone().addScaledVector(ejeProfundidadAsientos, separacionFilas),
     4
 );
+
+// Seated passengers face the aisle (-Z), with distinct clothes and small props.
+const pielPasajeros = ["#B97855", "#D29A75", "#936448", "#E1B18B", "#B47A5C"];
+const peloPasajeros = ["#352B29", "#4E3029", "#251F29", "#6E4932", "#392921"];
+const coloresRopa = ["#DA8E43", "#7457A3", "#C9634E", "#4E9DB0", "#D477A2"];
+const pantalonesPasajeros = ["#383F59", "#30384D", "#42526B", "#35374A", "#4A4255"];
+const pasajerosAnimados = [];
+
+function crearPasajeroSentado(fila, plaza, indice, actividad) {
+    const pasajero = new THREE.Group();
+    pasajero.position.set((plaza - 1.5) * 1.32, 0, -0.04);
+    fila.add(pasajero);
+    const ropa = new THREE.MeshStandardMaterial({ color: coloresRopa[indice], roughness: 0.82 });
+    const pantalon = new THREE.MeshStandardMaterial({ color: pantalonesPasajeros[indice], roughness: 0.9 });
+    const piel = new THREE.MeshStandardMaterial({ color: pielPasajeros[indice], roughness: 0.9 });
+    const pelo = new THREE.MeshStandardMaterial({ color: peloPasajeros[indice], roughness: 0.95 });
+    const oscuro = new THREE.MeshStandardMaterial({ color: "#242832", roughness: 0.78 });
+
+    function pieza(geometria, material, x, y, z, padre = pasajero) {
+        const objeto = new THREE.Mesh(geometria, material);
+        objeto.position.set(x, y, z);
+        objeto.castShadow = true;
+        objeto.receiveShadow = true;
+        padre.add(objeto);
+        return objeto;
+    }
+
+    function tramo(desde, hasta, radio, material, padre = pasajero) {
+        const inicio = new THREE.Vector3(...desde);
+        const fin = new THREE.Vector3(...hasta);
+        const direccion = fin.clone().sub(inicio);
+        const objeto = pieza(new THREE.CylinderGeometry(radio, radio, direccion.length(), 8), material, 0, 0, 0, padre);
+        objeto.position.copy(inicio).add(fin).multiplyScalar(0.5);
+        objeto.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direccion.normalize());
+        return objeto;
+    }
+
+    pieza(new THREE.BoxGeometry(0.57, 0.78, 0.34), ropa, 0, 1.49, 0.1);
+    pieza(new THREE.BoxGeometry(0.59, 0.22, 0.44), pantalon, 0, 1.04, -0.05);
+    pieza(new THREE.BoxGeometry(0.14, 0.17, 0.15), piel, 0, 1.97, 0.06);
+    const cabeza = new THREE.Group();
+    cabeza.position.set(0, 2.24, 0.05);
+    pasajero.add(cabeza);
+    const rostro = pieza(new THREE.SphereGeometry(0.24, 10, 8), piel, 0, 0, 0, cabeza);
+    rostro.scale.set(0.88, 1.04, 0.86);
+    const cabello = pieza(new THREE.SphereGeometry(0.25, 10, 8), pelo, 0, 0.105, 0.06, cabeza);
+    cabello.scale.set(0.94, 0.58, 0.9);
+
+    [-0.18, 0.18].forEach((lado) => {
+        tramo([lado, 1.02, -0.1], [lado, 0.87, -0.54], 0.115, pantalon);
+        tramo([lado, 0.87, -0.54], [lado, 0.2, -0.57], 0.09, pantalon);
+        pieza(new THREE.BoxGeometry(0.23, 0.13, 0.37), oscuro, lado, 0.13, -0.65);
+    });
+
+    if (actividad === "libro") {
+        cabeza.rotation.x = 0.17;
+        tramo([-0.32, 1.77, 0.1], [-0.28, 1.36, -0.31], 0.095, ropa);
+        tramo([0.32, 1.77, 0.1], [0.28, 1.36, -0.31], 0.095, ropa);
+        const pagina = new THREE.MeshStandardMaterial({ color: "#FFF4D8", roughness: 0.92, side: THREE.DoubleSide });
+        const portada = new THREE.MeshStandardMaterial({ color: "#8B4F38", roughness: 0.85 });
+        pieza(new THREE.BoxGeometry(0.63, 0.035, 0.43), portada, 0, 1.34, -0.4).rotation.x = -0.25;
+        [-0.16, 0.16].forEach((lado) => {
+            pieza(new THREE.BoxGeometry(0.29, 0.015, 0.39), pagina, lado, 1.37, -0.4).rotation.z = lado < 0 ? 0.08 : -0.08;
+            pieza(new THREE.SphereGeometry(0.085, 8, 6), piel, lado * 1.8, 1.36, -0.31);
+        });
+    } else if (actividad === "musica") {
+        const auriculares = new THREE.MeshStandardMaterial({ color: "#171717", roughness: 0.62 });
+        pieza(new THREE.TorusGeometry(0.24, 0.045, 6, 12, Math.PI), auriculares, 0, 0.04, 0.02, cabeza);
+        [-0.24, 0.24].forEach((lado) => pieza(new THREE.BoxGeometry(0.085, 0.19, 0.14), auriculares, lado, 0, -0.01, cabeza));
+        tramo([-0.33, 1.77, 0.1], [-0.34, 1.28, -0.25], 0.1, ropa);
+        tramo([0.33, 1.77, 0.1], [0.2, 1.42, -0.31], 0.1, ropa);
+        pieza(new THREE.BoxGeometry(0.17, 0.31, 0.04), oscuro, 0.2, 1.35, -0.39);
+    } else if (actividad === "conversacion") {
+        const lado = indice === 2 ? 1 : -1;
+        cabeza.rotation.y = -lado * 0.35;
+        tramo([-lado * 0.33, 1.77, 0.1], [-lado * 0.38, 1.27, -0.18], 0.1, ropa);
+        const brazoInterior = new THREE.Group();
+        brazoInterior.position.set(lado * 0.33, 1.77, 0.1);
+        pasajero.add(brazoInterior);
+        tramo([0, 0, 0], [lado * 0.22, -0.28, -0.22], 0.095, ropa, brazoInterior);
+        pieza(new THREE.SphereGeometry(0.085, 8, 6), piel, lado * 0.22, -0.28, -0.22, brazoInterior);
+        pasajerosAnimados.push({ cabeza, brazo: brazoInterior, lado, fase: indice * 1.6 });
+    } else if (actividad === "bocadillo") {
+        [-0.32, 0.32].forEach((lado) => tramo([lado, 1.77, 0.1], [lado * 0.52, 1.88, -0.31], 0.1, ropa));
+        const pan = new THREE.MeshStandardMaterial({ color: "#D5964C", roughness: 0.9 });
+        const relleno = new THREE.MeshStandardMaterial({ color: "#79A75B", roughness: 0.88 });
+        pieza(new THREE.BoxGeometry(0.4, 0.08, 0.18), pan, 0, 1.9, -0.34);
+        pieza(new THREE.BoxGeometry(0.42, 0.04, 0.19), relleno, 0, 1.96, -0.34);
+        pieza(new THREE.BoxGeometry(0.4, 0.08, 0.18), pan, 0, 2.02, -0.34);
+        [-0.16, 0.16].forEach((lado) => pieza(new THREE.SphereGeometry(0.08, 8, 6), piel, lado, 1.87, -0.33));
+    }
+}
+
+crearPasajeroSentado(filaTrasera, 0, 0, "libro");
+crearPasajeroSentado(filaTrasera, 2, 1, "musica");
+crearPasajeroSentado(filaTrasera, 3, 4, "bocadillo");
+crearPasajeroSentado(filaDelantera, 1, 2, "conversacion");
+crearPasajeroSentado(filaDelantera, 2, 3, "conversacion");
 
 crearBloque(1.08, 1.62, 0.82, rosa, -11.5, 0.81, 8.0);
 crearBloque(1.28, 0.16, 1.02, negro, -11.5, 1.7, 8.0);
@@ -1342,11 +1441,19 @@ function animar() {
         cabezaCheckin.rotation.y = Math.sin(tiempo * 0.0007) * 0.06;
         brazoSegundaEmpleada.rotation.x = Math.sin(tiempo * 0.0012 + 1.8) * 0.09;
         cabezaSegundaEmpleada.rotation.y = Math.sin(tiempo * 0.0008 + 1.2) * 0.06;
+        pasajerosAnimados.forEach(({ cabeza, brazo, lado, fase }) => {
+            cabeza.rotation.y = -lado * 0.35 + Math.sin(tiempo * 0.0008 + fase) * 0.04;
+            brazo.rotation.x = Math.sin(tiempo * 0.0012 + fase) * 0.1;
+        });
     } else {
         brazoCheckin.rotation.x = 0;
         cabezaCheckin.rotation.y = 0;
         brazoSegundaEmpleada.rotation.x = 0;
         cabezaSegundaEmpleada.rotation.y = 0;
+        pasajerosAnimados.forEach(({ cabeza, brazo, lado }) => {
+            cabeza.rotation.y = -lado * 0.35;
+            brazo.rotation.x = 0;
+        });
     }
     if (transicionCamara) {
         const progreso = Math.min(

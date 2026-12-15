@@ -821,23 +821,67 @@ crearBloque(1.28, 0.16, 1.02, negro, -11.5, 1.7, 8.0);
 crearPanelTexto("CONTACT", "#171717", "#F8DA3D", 1.42, 0.32, -11.5, 1.94, 8.62, null, 0);
 
 // Viajera a escala de la terminal, en el pasillo central indicado en la referencia.
-const texturaViajera = new THREE.TextureLoader().load("./Viajera-transparente.png");
-texturaViajera.colorSpace = THREE.SRGBColorSpace;
-texturaViajera.anisotropy = renderizador.capabilities.getMaxAnisotropy();
-const materialViajera = new THREE.MeshBasicMaterial({
-    map: texturaViajera,
-    transparent: true,
-    alphaTest: 0.08,
-    side: THREE.DoubleSide,
-    depthWrite: false
-});
-const viajera = new THREE.Mesh(new THREE.PlaneGeometry(2.895, 4.35), materialViajera);
-viajera.position.set(-5.5, 2.175, 2.5);
-orientarHaciaCamara(viajera);
-// Let the directional light project the PNG silhouette onto the terminal floor.
-viajera.castShadow = true;
-viajera.renderOrder = 1;
+const viajera = new THREE.Group();
+viajera.position.set(-5.5, 0, 2.5);
+viajera.rotation.y = azimutCamara;
 escena.add(viajera);
+const pielViajera = new THREE.MeshStandardMaterial({ color: "#BB8063", roughness: 0.89 });
+const chaquetaViajera = new THREE.MeshStandardMaterial({ color: "#3C6E72", roughness: 0.82 });
+const camisetaViajera = new THREE.MeshStandardMaterial({ color: "#F4D6BF", roughness: 0.87 });
+const pantalonViajera = new THREE.MeshStandardMaterial({ color: "#354052", roughness: 0.9 });
+const zapatosViajera = new THREE.MeshStandardMaterial({ color: "#2F3039", roughness: 0.86 });
+const peloRizado = new THREE.MeshStandardMaterial({ color: "#35272B", roughness: 0.94 });
+const reflejoPelo = new THREE.MeshStandardMaterial({ color: "#473136", roughness: 0.94 });
+
+function piezaViajera(geometria, material, x, y, z, grupo = viajera) {
+    const pieza = new THREE.Mesh(geometria, material);
+    pieza.position.set(x, y, z);
+    pieza.castShadow = true;
+    pieza.receiveShadow = true;
+    grupo.add(pieza);
+    return pieza;
+}
+
+function tramoViajera(desde, hasta, radio, material, grupo = viajera) {
+    const inicio = new THREE.Vector3(...desde);
+    const fin = new THREE.Vector3(...hasta);
+    const direccion = fin.clone().sub(inicio);
+    const pieza = piezaViajera(new THREE.CylinderGeometry(radio, radio, direccion.length(), 8), material, 0, 0, 0, grupo);
+    pieza.position.copy(inicio).add(fin).multiplyScalar(0.5);
+    pieza.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direccion.normalize());
+    return pieza;
+}
+
+[-0.17, 0.17].forEach((lado) => {
+    piezaViajera(new THREE.BoxGeometry(0.24, 0.96, 0.3), pantalonViajera, lado, 0.64, 0);
+    piezaViajera(new THREE.BoxGeometry(0.29, 0.14, 0.44), zapatosViajera, lado, 0.12, 0.12);
+});
+piezaViajera(new THREE.BoxGeometry(0.68, 0.82, 0.37), chaquetaViajera, 0, 1.54, 0);
+piezaViajera(new THREE.BoxGeometry(0.2, 0.56, 0.045), camisetaViajera, 0, 1.65, 0.21);
+piezaViajera(new THREE.BoxGeometry(0.15, 0.18, 0.15), pielViajera, 0, 2.03, 0.02);
+const cabezaViajera = new THREE.Group();
+cabezaViajera.position.set(0, 2.32, 0.02);
+viajera.add(cabezaViajera);
+const rostroViajera = piezaViajera(new THREE.SphereGeometry(0.25, 12, 10), pielViajera, 0, 0, 0, cabezaViajera);
+rostroViajera.scale.set(0.9, 1.06, 0.88);
+const basePeloViajera = piezaViajera(new THREE.SphereGeometry(0.28, 12, 9), peloRizado, 0, 0.13, -0.07, cabezaViajera);
+basePeloViajera.scale.set(1.05, 0.7, 0.93);
+[
+    [-0.24, 0.24, 0.01], [-0.12, 0.31, 0.07], [0.02, 0.33, 0.04], [0.17, 0.29, 0.02], [0.27, 0.2, -0.04],
+    [-0.3, 0.1, -0.02], [0.3, 0.08, -0.02], [-0.28, -0.08, -0.08], [0.27, -0.1, -0.08],
+    [-0.22, 0.19, -0.2], [0, 0.28, -0.2], [0.22, 0.19, -0.2]
+].forEach(([x, y, z], indice) => {
+    const rizo = piezaViajera(new THREE.SphereGeometry(0.13, 8, 6), indice % 3 ? peloRizado : reflejoPelo, x, y, z, cabezaViajera);
+    rizo.scale.set(1, 0.95, 0.9);
+});
+tramoViajera([-0.37, 1.87, 0], [-0.44, 1.43, 0.18], 0.105, chaquetaViajera);
+tramoViajera([-0.44, 1.43, 0.18], [-0.23, 1.25, 0.42], 0.082, pielViajera);
+const brazoSaludo = new THREE.Group();
+brazoSaludo.position.set(0.37, 1.88, 0);
+viajera.add(brazoSaludo);
+tramoViajera([0, 0, 0], [0.2, 0.25, 0.14], 0.105, chaquetaViajera, brazoSaludo);
+tramoViajera([0.2, 0.25, 0.14], [0.33, 0.62, 0.19], 0.08, pielViajera, brazoSaludo);
+piezaViajera(new THREE.SphereGeometry(0.105, 8, 6), pielViajera, 0.33, 0.62, 0.19, brazoSaludo);
 
 const lienzoBienvenida = document.createElement("canvas");
 lienzoBienvenida.width = 1536;
@@ -881,10 +925,10 @@ function actualizarTextoBocadillo(texto) {
     texturaBienvenida.needsUpdate = true;
 }
 const bocadillo = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.2, 1.0),
+    new THREE.PlaneGeometry(2.6, 0.82),
     new THREE.MeshBasicMaterial({ map: texturaBienvenida, side: THREE.DoubleSide, transparent: true })
 );
-bocadillo.position.set(-3.3, 4.8, 2.5);
+bocadillo.position.set(-3.8, 3.55, 2.6);
 orientarHaciaCamara(bocadillo);
 bocadillo.renderOrder = 2;
 escena.add(bocadillo);
@@ -1331,6 +1375,74 @@ function crearTramoHumano(grupo, inicio, fin, radio, material) {
     return pieza;
 }
 
+// Small, shaded figures share the same simple geometry as the terminal passengers.
+function crearPersonaTerminal(padre, posicion, opciones) {
+    const persona = new THREE.Group();
+    persona.position.set(...posicion);
+    persona.rotation.y = opciones.rotacion ?? 0;
+    persona.scale.setScalar(opciones.escala ?? 1);
+    padre.add(persona);
+
+    const material = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.86 });
+    const piel = material(opciones.piel);
+    const pelo = material(opciones.pelo);
+    const ropa = material(opciones.ropa);
+    const pantalon = material(opciones.pantalon);
+    const zapatos = material("#303039");
+    const detalle = material(opciones.detalle);
+    const pieza = (ancho, alto, fondo, mat, x, y, z, grupo = persona) =>
+        crearCajaControl(grupo, ancho, alto, fondo, mat, x, y, z);
+
+    const piernas = [];
+    [-0.16, 0.16].forEach((lado) => {
+        const pierna = new THREE.Group();
+        pierna.position.set(lado, 1.06, 0);
+        persona.add(pierna);
+        pieza(0.23, 0.9, 0.27, pantalon, 0, -0.45, 0, pierna);
+        pieza(0.27, 0.14, 0.4, zapatos, 0, -0.94, 0.1, pierna);
+        piernas.push(pierna);
+    });
+    pieza(0.62, 0.78, 0.36, ropa, 0, 1.49, 0);
+    pieza(0.15, 0.18, 0.14, piel, 0, 1.98, 0.02);
+    const rostro = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), piel);
+    rostro.position.set(0, 2.26, 0.03);
+    rostro.scale.set(0.9, 1.05, 0.88);
+    rostro.castShadow = true;
+    rostro.receiveShadow = true;
+    persona.add(rostro);
+    const cabello = new THREE.Mesh(new THREE.SphereGeometry(0.25, 10, 8), pelo);
+    cabello.position.set(0, 2.37, -0.035);
+    cabello.scale.set(0.98, 0.6, 0.94);
+    cabello.castShadow = true;
+    persona.add(cabello);
+
+    const brazos = [];
+    [-1, 1].forEach((lado) => {
+        const brazo = new THREE.Group();
+        brazo.position.set(lado * 0.37, 1.78, 0);
+        persona.add(brazo);
+        crearTramoHumano(brazo, [0, 0, 0], [lado * 0.03, -0.4, 0.1], 0.095, ropa);
+        crearTramoHumano(brazo, [lado * 0.03, -0.4, 0.1], [lado * 0.03, -0.59, 0.17], 0.072, piel);
+        brazos.push(brazo);
+    });
+
+    if (opciones.rol === "cafe") {
+        pieza(0.43, 0.62, 0.04, detalle, 0, 1.48, 0.205); // delantal verde
+        pieza(0.48, 0.065, 0.37, pelo, 0, 2.47, 0.02);
+        pieza(0.32, 0.045, 0.17, pelo, 0, 2.43, 0.23);
+        brazos[1].rotation.x = -0.42;
+        pieza(0.18, 0.19, 0.18, material("#FFF9EF"), 0.39, 1.29, 0.4); // vaso de café
+    } else if (opciones.rol === "shop") {
+        pieza(0.42, 0.57, 0.04, detalle, 0, 1.48, 0.205); // uniforme de tienda
+        pieza(0.1, 0.12, 0.025, material("#FFD878"), 0.13, 1.68, 0.23); // identificación
+        brazos[0].rotation.x = -0.32;
+    } else if (opciones.rol === "viajero") {
+        pieza(0.13, 0.67, 0.12, detalle, -0.21, 1.48, -0.21); // tira de mochila
+        pieza(0.42, 0.64, 0.18, detalle, 0, 1.48, -0.29);
+    }
+    return { persona, brazos, piernas };
+}
+
 const arcoSeguridadX = 3.4;
 const arcoSeguridadZ = 11.2;
 const materialArcoSeguridad = new THREE.MeshStandardMaterial({ color: "#2454F4", roughness: 0.62 });
@@ -1478,6 +1590,19 @@ crearCajaControl(operadorSeguridad, 0.12, 0.1, 0.035, amarillo, 0.15, 1.42, 0.19
 });
 
 // Señalización del acceso y detalles de suelo.
+const barista = crearPersonaTerminal(cafeGroup, [cafeX + 0.07, 0, cafeZ - 0.46], {
+    rol: "cafe", escala: 0.86, rotacion: azimutCamara,
+    piel: "#A97657", pelo: "#332A29", ropa: "#F4E9D7", pantalon: "#373744", detalle: "#3C7965"
+});
+const dependienteTienda = crearPersonaTerminal(tiendaAirport, [shopX + 0.1, 0, shopZ + 0.02], {
+    rol: "shop", escala: 0.9, rotacion: azimutCamara,
+    piel: "#D6A27D", pelo: "#544033", ropa: "#534F68", pantalon: "#333A4D", detalle: "#F6C75B"
+});
+const viajeroControl = crearPersonaTerminal(grupoControlSeguridad, [arcoSeguridadX, 0, arcoSeguridadZ], {
+    rol: "viajero", escala: 0.78, rotacion: 0.12,
+    piel: "#B77C5D", pelo: "#302D31", ropa: "#B46A91", pantalon: "#414C62", detalle: "#7C7355"
+});
+
 crearBloque(20, 0.045, 0.16, amarillo, 0, 0.025, 14.2, false);
 
 // Panel DEPARTURES en Three.js, con textura localizada y Raycaster propio.
@@ -1550,6 +1675,13 @@ function animar() {
     requestAnimationFrame(animar);
     const tiempo = performance.now();
     if (!movimientoReducidoCheckin.matches) {
+        const pasoControl = Math.sin(tiempo * 0.0021);
+        viajeroControl.persona.position.z = arcoSeguridadZ + Math.sin(tiempo * 0.0007) * 0.24;
+        viajeroControl.piernas[0].rotation.x = pasoControl * 0.22;
+        viajeroControl.piernas[1].rotation.x = -pasoControl * 0.22;
+        viajeroControl.brazos[0].rotation.x = -pasoControl * 0.14;
+        viajeroControl.brazos[1].rotation.x = pasoControl * 0.14;
+        brazoSaludo.rotation.z = Math.sin(tiempo * 0.0015) * 0.07;
         brazoCheckin.rotation.x = Math.sin(tiempo * 0.0014) * 0.09;
         cabezaCheckin.rotation.y = Math.sin(tiempo * 0.0007) * 0.06;
         brazoSegundaEmpleada.rotation.x = Math.sin(tiempo * 0.0012 + 1.8) * 0.09;
@@ -1559,6 +1691,10 @@ function animar() {
             brazo.rotation.x = Math.sin(tiempo * 0.0012 + fase) * 0.1;
         });
     } else {
+        viajeroControl.persona.position.z = arcoSeguridadZ;
+        viajeroControl.piernas.forEach((pierna) => { pierna.rotation.x = 0; });
+        viajeroControl.brazos.forEach((brazo) => { brazo.rotation.x = 0; });
+        brazoSaludo.rotation.z = 0;
         brazoCheckin.rotation.x = 0;
         cabezaCheckin.rotation.y = 0;
         brazoSegundaEmpleada.rotation.x = 0;

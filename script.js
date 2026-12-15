@@ -3,6 +3,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.m
 const traducciones = {
     de: {
         welcome: "WELCOME ABOARD \u00b7 LC / 2026", headline: ["DEIN", "N\u00c4CHSTES", "ZIEL:", "LORENA."],
+        welcomeMessage: { title: "Willkommen!", description: "Willkommen in meinem Portfolio! Wenn du mehr über mich, meine Ausbildung und meine Projekte erfahren möchtest, wähle einen der Flüge auf der Abflugtafel unten rechts aus. Gute Reise!", label: "WILLKOMMEN AN BORD", openLabel: "Begrüßungsnachricht öffnen" },
         intro: "Eine kreative Reise durch Code, Teamarbeit und menschenzentrierte Technologie.", hint: "ISOMETRIC TERMINAL \u00b7 FLUG AUSW\u00c4HLEN UND KAMERA BEWEGEN",
         departures: "DEPARTURES", prompt: "FLUG AUSW\u00c4HLEN", labels: { about: "\u00dcBER MICH", skills: "KENNTNISSE", projects: "PROJEKTE", contact: "KONTAKT" },
         terminal: "LORENA AIRPORT \u00b7 TERMINAL 01", status: "ALL GATES OPEN", selected: "ZIEL AUSGEW\u00c4HLT", back: "\u2190 ZUR\u00dcCK ZU DEN ABFL\u00dcGEN", close: "Infofenster schlie\u00dfen", footer: "LORENA AIRPORT \u00b7 BOARDING INFORMATION",
@@ -33,6 +34,20 @@ const traducciones = {
             { title: "Werkzeuge & Qualität", tools: ["Git", "GitHub", "VS Code", "Tests"], description: "Ich nutze Versionskontrolle und überprüfe Funktionen, Fehlermeldungen, Zugänglichkeit und verschiedene Bildschirmgrößen anhand konkreter Testfälle." },
             { title: "Interaktive Gestaltung", tools: ["Three.js", "3D-Interaktion"], description: "Dieses Portfolio ist ein persönliches Projekt mit einer interaktiven 3D-Flughafenszene, Kamerafahrten und auswählbaren Zielen." }
         ],
+        projects: {
+            contributionLabel: "Mein Beitrag", technologyLabel: "Technologien und Schwerpunkte",
+            items: [
+                { name: "Aula Circular", type: "Teamprojekt · Webanwendung", summary: "Eine Plattform für die gemeinsame Nutzung von Bildungsressourcen mit Katalog, Suche, Anfragen sowie Bereichen für Lehrkräfte und Verwaltung.", contribution: "Als Teamleiterin koordinierte ich die Zusammenarbeit und entwickelte die responsive Navigation, Katalog- und Suchansichten mit API-Anbindung sowie Teile der Anfragen und Verwaltungsoberflächen. Ich prüfte Abläufe, Tastaturbedienung und Barrierefreiheit anhand konkreter Testfälle.", tags: ["HTML", "CSS", "JavaScript", "Node.js", "PostgreSQL", "Barrierefreiheit"] },
+                { name: "Lorena Airport", type: "Persönliches Projekt · Interaktives Portfolio", summary: "Ein Portfolio als 3D-Flughafenterminal: Besucherinnen und Besucher wählen ein Ziel, erkunden die Szene und lesen die Inhalte in drei Sprachen.", contribution: "Ich konzipierte die visuelle Idee und setzte die 3D-Szene, Kamerabewegungen, auswählbaren Bereiche sowie die responsive Oberfläche um.", tags: ["Three.js", "JavaScript", "HTML", "CSS", "Responsive Design"] },
+                { name: "AulaKind", type: "Abschlussprojekt · Produktkonzept", summary: "Konzept für eine geplante Progressive Web App zur Kommunikation zwischen Familien und Einrichtungen der frühkindlichen Bildung (0–3 Jahre) in Andalusien.", contribution: "Ich erarbeitete das Produktkonzept und beschrieb Funktionen wie Nachrichten, Mitteilungen, Abwesenheiten und Anwesenheit sowie den Bedarf, die Zielgruppe und das Geschäftsmodell. Die App wird hier als Konzept vorgestellt.", tags: ["Produktkonzept", "PWA-Planung", "Frühkindliche Bildung"] }
+            ]
+        },
+        contact: {
+            email: { label: "E-Mail", action: "Nachricht schreiben" },
+            linkedin: { label: "LinkedIn", action: "Profil ansehen" },
+            github: { label: "GitHub", action: "Projekte ansehen" },
+            cv: { heading: "Möchtest du eine Kopie meines Lebenslaufs?", description: "Lade meinen Lebenslauf auf Deutsch als PDF herunter.", action: "Lebenslauf herunterladen (PDF)" }
+        },
         destinations: {
             about: { title: "ABOUT ME", description: "Mein Weg von der fr\u00fchkindlichen Bildung zur Webentwicklung." },
             skills: { title: "KENNTNISSE", description: "Ein\u00a0\u00dcberblick\u00a0\u00fcber\u00a0meine\u00a0technischen\u00a0F\u00e4higkeiten\u00a0und\u00a0Werkzeuge." },
@@ -42,6 +57,7 @@ const traducciones = {
     },
     en: {
         welcome: "WELCOME ABOARD \u00b7 LC / 2026", headline: ["YOUR NEXT", "DESTINATION:", "", "LORENA."],
+        welcomeMessage: { title: "Welcome!", description: "Welcome to my portfolio! To learn more about me, my education and my projects, select one of the flights on the departures board at the bottom right. Enjoy the journey!", label: "WELCOME ABOARD", openLabel: "Open welcome message" },
         intro: "A creative journey through code, collaboration and human-centred technology.", hint: "ISOMETRIC TERMINAL \u00b7 SELECT A DESTINATION TO MOVE THE CAMERA",
         departures: "DEPARTURES", prompt: "CHOOSE A FLIGHT", labels: { about: "ABOUT ME", skills: "SKILLS", projects: "PROJECTS", contact: "CONTACT" },
         terminal: "LORENA AIRPORT \u00b7 TERMINAL 01", status: "ALL GATES OPEN", selected: "DESTINATION SELECTED", back: "\u2190 BACK TO DEPARTURES", close: "Close information window", footer: "LORENA AIRPORT \u00b7 BOARDING INFORMATION",
@@ -72,6 +88,20 @@ const traducciones = {
             { title: "Tools & quality", tools: ["Git", "GitHub", "VS Code", "Testing"], description: "I use version control and check features, errors, accessibility and different screen sizes against concrete test cases." },
             { title: "Interactive design", tools: ["Three.js", "3D interaction"], description: "This portfolio is a personal project featuring an interactive 3D airport scene, camera movement and selectable destinations." }
         ],
+        projects: {
+            contributionLabel: "My contribution", technologyLabel: "Technologies and focus",
+            items: [
+                { name: "Aula Circular", type: "Team project · Web application", summary: "A platform for sharing educational resources, with a catalogue, search, requests, and areas for teachers and administrators.", contribution: "As team leader, I coordinated the work and built responsive navigation, catalogue and search views connected to the API, and parts of the request and administration interfaces. I checked user flows, keyboard access and accessibility with concrete test cases.", tags: ["HTML", "CSS", "JavaScript", "Node.js", "PostgreSQL", "Accessibility"] },
+                { name: "Lorena Airport", type: "Personal project · Interactive portfolio", summary: "A portfolio designed as a 3D airport terminal: visitors select a destination, explore the scene and read the content in three languages.", contribution: "I developed the visual concept and implemented the 3D scene, camera movement, selectable areas and responsive interface.", tags: ["Three.js", "JavaScript", "HTML", "CSS", "Responsive design"] },
+                { name: "AulaKind", type: "Final course project · Product concept", summary: "A concept for a planned progressive web app connecting families and early childhood education centres (ages 0–3) in Andalusia.", contribution: "I developed the product concept and outlined messaging, announcements, absences and attendance, along with the user needs, target audience and business model. The app is presented here as a concept.", tags: ["Product concept", "PWA planning", "Early childhood education"] }
+            ]
+        },
+        contact: {
+            email: { label: "Email", action: "Send a message" },
+            linkedin: { label: "LinkedIn", action: "View profile" },
+            github: { label: "GitHub", action: "View projects" },
+            cv: { heading: "Would you like a copy of my CV?", description: "Download my English CV as a PDF.", action: "Download CV (PDF)" }
+        },
         destinations: {
             about: { title: "ABOUT ME", description: "My journey from early childhood education to web development." },
             skills: { title: "SKILLS", description: "A look at my technical skills and favourite tools." },
@@ -81,6 +111,7 @@ const traducciones = {
     },
     es: {
         welcome: "BIENVENIDA A BORDO \u00b7 LC / 2026", headline: ["TU PR\u00d3XIMO", "DESTINO:", "", "LORENA."],
+        welcomeMessage: { title: "¡Bienvenidos!", description: "Bienvenidos a mi portfolio personal. Si quieres saber más sobre mí, mi formación y mis proyectos, selecciona uno de los vuelos del panel de salidas situado abajo a la derecha. ¡Buen viaje!", label: "BIENVENIDA A BORDO", openLabel: "Abrir mensaje de bienvenida" },
         intro: "Un viaje creativo entre c\u00f3digo, colaboraci\u00f3n y tecnolog\u00eda centrada en las personas.", hint: "TERMINAL ISOM\u00c9RICA \u00b7 ELIGE UN DESTINO PARA MOVER LA C\u00c1MARA",
         departures: "SALIDAS", prompt: "ELIGE DESTINO", labels: { about: "SOBRE M\u00cd", skills: "HABILIDADES", projects: "PROYECTOS", contact: "CONTACTO" },
         terminal: "LORENA AIRPORT \u00b7 TERMINAL 01", status: "TODAS LAS PUERTAS ABIERTAS", selected: "DESTINO SELECCIONADO", back: "\u2190 VOLVER A SALIDAS", close: "Cerrar ventana informativa", footer: "LORENA AIRPORT \u00b7 INFORMACI\u00d3N DE EMBARQUE",
@@ -111,6 +142,20 @@ const traducciones = {
             { title: "Herramientas y calidad", tools: ["Git", "GitHub", "VS Code", "Pruebas"], description: "Utilizo control de versiones y verifico funciones, errores, accesibilidad y diferentes tamaños de pantalla mediante casos de prueba concretos." },
             { title: "Diseño interactivo", tools: ["Three.js", "Interacción 3D"], description: "Este portfolio es un proyecto personal con una escena de aeropuerto 3D interactiva, movimiento de cámara y destinos seleccionables." }
         ],
+        projects: {
+            contributionLabel: "Mi aportación", technologyLabel: "Tecnologías y enfoque",
+            items: [
+                { name: "Aula Circular", type: "Proyecto en equipo · Aplicación web", summary: "Plataforma para compartir recursos educativos, con catálogo, búsquedas, solicitudes y espacios para docentes y administración.", contribution: "Como Team Leader coordiné el trabajo del equipo y desarrollé la navegación responsive, vistas del catálogo y búsquedas conectadas a la API, además de partes de las solicitudes y los paneles. Comprobé los recorridos, la navegación por teclado y la accesibilidad con casos de prueba concretos.", tags: ["HTML", "CSS", "JavaScript", "Node.js", "PostgreSQL", "Accesibilidad"] },
+                { name: "Lorena Airport", type: "Proyecto personal · Portfolio interactivo", summary: "Un portfolio convertido en terminal de aeropuerto 3D: quien lo visita elige un destino, explora la escena y consulta el contenido en tres idiomas.", contribution: "Ideé el concepto visual y construí la escena 3D, los movimientos de cámara, las zonas seleccionables y la interfaz adaptable a diferentes pantallas.", tags: ["Three.js", "JavaScript", "HTML", "CSS", "Diseño responsive"] },
+                { name: "AulaKind", type: "Proyecto final · Concepto de producto", summary: "Propuesta de aplicación web progresiva para comunicar a familias y centros de educación infantil de 0 a 3 años en Andalucía.", contribution: "Definí el concepto y las funciones de mensajes, comunicados, ausencias y seguimiento de asistencia, junto con las necesidades, el público destinatario y el modelo de negocio. La aplicación se presenta aquí como propuesta.", tags: ["Concepto de producto", "Planificación PWA", "Educación infantil"] }
+            ]
+        },
+        contact: {
+            email: { label: "Correo electrónico", action: "Escríbeme" },
+            linkedin: { label: "LinkedIn", action: "Ver perfil" },
+            github: { label: "GitHub", action: "Ver proyectos" },
+            cv: { heading: "¿Quieres una copia de mi currículum?", description: "Descarga mi currículum en español en formato PDF.", action: "Descargar currículum (PDF)" }
+        },
         destinations: {
             about: { title: "SOBRE M\u00cd", description: "Mi camino desde la educaci\u00f3n infantil hacia el desarrollo web." },
             skills: { title: "HABILIDADES", description: "Un resumen de mis habilidades t\u00e9cnicas y herramientas." },
@@ -645,9 +690,16 @@ contextoBienvenida.fillStyle = "#171717";
 contextoBienvenida.font = "900 72px Arial, sans-serif";
 contextoBienvenida.textAlign = "center";
 contextoBienvenida.textBaseline = "middle";
-contextoBienvenida.fillText("¡Bienvenidos!", 390, 108, 680);
+contextoBienvenida.fillText(traducciones.de.welcomeMessage.title, 390, 108, 680);
 const texturaBienvenida = new THREE.CanvasTexture(lienzoBienvenida);
 texturaBienvenida.colorSpace = THREE.SRGBColorSpace;
+function actualizarTextoBocadillo(texto) {
+    contextoBienvenida.fillStyle = "#F8DA3D";
+    contextoBienvenida.fillRect(40, 40, 700, 130);
+    contextoBienvenida.fillStyle = "#171717";
+    contextoBienvenida.fillText(texto, 390, 108, 680);
+    texturaBienvenida.needsUpdate = true;
+}
 const bocadillo = new THREE.Mesh(
     new THREE.PlaneGeometry(3.2, 1.0),
     new THREE.MeshBasicMaterial({ map: texturaBienvenida, side: THREE.DoubleSide, transparent: true })
@@ -1241,6 +1293,8 @@ const botonesDestino = document.querySelectorAll("[data-destino]");
 const botonesIdioma = document.querySelectorAll("[data-idioma]");
 const panelDetallesAbout = document.getElementById("about-details");
 const panelDetallesSkills = document.getElementById("skills-details");
+const panelDetallesProjects = document.getElementById("projects-details");
+const panelDetallesContact = document.getElementById("contact-details");
 let idiomaActual = "de";
 let destinoSeleccionado = null;
 let focoAnterior = null;
@@ -1345,18 +1399,90 @@ function actualizarSkills(copy) {
     }));
 }
 
+function actualizarProjects(copy) {
+    const { contributionLabel, technologyLabel, items } = copy.projects;
+    const list = document.getElementById("projects-list");
+    list.replaceChildren(...items.map((project, index) => {
+        const card = document.createElement("article");
+        card.className = "project-card";
+        card.dataset.accent = String(index + 1);
+
+        const type = document.createElement("p");
+        type.className = "project-type";
+        type.textContent = project.type;
+        const title = document.createElement("h3");
+        title.textContent = project.name;
+        const summary = document.createElement("p");
+        summary.className = "project-summary";
+        summary.textContent = project.summary;
+        const contributionTitle = document.createElement("h4");
+        contributionTitle.textContent = contributionLabel;
+        const contribution = document.createElement("p");
+        contribution.className = "project-contribution";
+        contribution.textContent = project.contribution;
+        const tags = document.createElement("ul");
+        tags.className = "project-tags";
+        tags.setAttribute("aria-label", technologyLabel);
+        tags.replaceChildren(...project.tags.map((tag) => {
+            const item = document.createElement("li");
+            item.textContent = tag;
+            return item;
+        }));
+
+        card.append(type, title, summary, contributionTitle, contribution, tags);
+        return card;
+    }));
+}
+
+function actualizarContact(copy) {
+    const canales = [
+        { id: "email", value: "lorena.dev6@gmail.com", href: "mailto:lorena.dev6@gmail.com" },
+        { id: "linkedin", value: "linkedin.com/in/lorena-cazorla", href: "https://www.linkedin.com/in/lorena-cazorla/" },
+        { id: "github", value: "github.com/lorenadev6", href: "https://github.com/lorenadev6" }
+    ];
+    document.getElementById("contact-list").replaceChildren(...canales.map((canal) => {
+        const card = document.createElement("li");
+        card.className = "contact-card";
+        const label = document.createElement("span");
+        label.className = "contact-label";
+        label.textContent = copy.contact[canal.id].label;
+        const value = document.createElement("strong");
+        value.className = "contact-value";
+        value.textContent = canal.value;
+        const link = document.createElement("a");
+        link.href = canal.href;
+        link.textContent = copy.contact[canal.id].action;
+        link.setAttribute("aria-label", `${copy.contact[canal.id].action}: ${canal.value}`);
+        if (canal.id !== "email") {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
+        card.append(label, value, link);
+        return card;
+    }));
+    const archivoCV = `lorena-cazorla-cv-${idiomaActual}.pdf`;
+    const enlaceCV = document.getElementById("cv-download-link");
+    document.getElementById("cv-download-heading").textContent = copy.contact.cv.heading;
+    document.getElementById("cv-download-description").textContent = copy.contact.cv.description;
+    enlaceCV.textContent = copy.contact.cv.action;
+    enlaceCV.href = `assets/cv/${archivoCV}`;
+    enlaceCV.download = archivoCV;
+}
+
 function actualizarContenidoDestino() {
     if (!destinoSeleccionado) return;
     const copy = traducciones[idiomaActual];
     if (destinoSeleccionado === "welcome") {
-        titulo.textContent = "¡Bienvenidos!";
-        descripcion.textContent = "Bienvenidos a mi portfolio personal. Si quieres saber más información sobre mi formación, proyectos o quién soy, clica sobre los diferentes vuelos que aparecen en el panel derecho inferior. ¡Buen viaje!";
+        titulo.textContent = copy.welcomeMessage.title;
+        descripcion.textContent = copy.welcomeMessage.description;
         subtitulo.textContent = "";
         subtitulo.hidden = true;
         document.getElementById("info-flight-code").textContent = "LC-WEL";
-        document.getElementById("info-section-label").textContent = "WELCOME ABOARD";
+        document.getElementById("info-section-label").textContent = copy.welcomeMessage.label;
         panelDetallesAbout.hidden = true;
         panelDetallesSkills.hidden = true;
+        panelDetallesProjects.hidden = true;
+        panelDetallesContact.hidden = true;
         return;
     }
     const contenido = destinoSeleccionado === "about" ? copy.about : copy.destinations[destinoSeleccionado];
@@ -1368,6 +1494,8 @@ function actualizarContenidoDestino() {
     document.getElementById("info-section-label").textContent = copy.labels[destinoSeleccionado];
     panelDetallesAbout.hidden = destinoSeleccionado !== "about";
     panelDetallesSkills.hidden = destinoSeleccionado !== "skills";
+    panelDetallesProjects.hidden = destinoSeleccionado !== "projects";
+    panelDetallesContact.hidden = destinoSeleccionado !== "contact";
     if (destinoSeleccionado === "about") {
         document.querySelector('[data-fact="name-label"]').textContent = copy.facts.name;
         document.querySelector('[data-fact="role-label"]').textContent = copy.facts.role;
@@ -1378,6 +1506,8 @@ function actualizarContenidoDestino() {
         actualizarAbout(copy);
     }
     if (destinoSeleccionado === "skills") actualizarSkills(copy);
+    if (destinoSeleccionado === "projects") actualizarProjects(copy);
+    if (destinoSeleccionado === "contact") actualizarContact(copy);
 }
 
 function actualizarIdioma(idioma) {
@@ -1386,6 +1516,8 @@ function actualizarIdioma(idioma) {
     idiomaActual = idioma;
     document.documentElement.lang = idioma;
     document.getElementById("welcome-tag").textContent = copy.welcome;
+    botonBocadillo.setAttribute("aria-label", copy.welcomeMessage.openLabel);
+    actualizarTextoBocadillo(copy.welcomeMessage.title);
     copy.headline.forEach((linea, indice) => {
         document.getElementById(`hero-line-${indice + 1}`).textContent = linea;
     });

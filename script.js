@@ -755,7 +755,7 @@ const pasajerosAnimados = [];
 function crearMaletaCabina(padre, x, z, color, escala = 1) {
     const maleta = new THREE.Group();
     maleta.position.set(x, 0, z);
-    maleta.scale.setScalar(escala);
+    maleta.scale.setScalar(escala * 1.5);
     padre.add(maleta);
     const carcasa = new THREE.MeshStandardMaterial({ color, roughness: 0.72 });
     const detalles = new THREE.MeshStandardMaterial({ color: "#303742", roughness: 0.8 });
@@ -1499,9 +1499,8 @@ function crearPersonaTerminal(padre, posicion, opciones) {
     } else if (opciones.rol === "expendedora") {
         brazos[0].rotation.x = -0.8;
     }
-    if (opciones.rol === "viajero" || opciones.rol === "expendedora") {
-        crearMaletaCabina(persona, opciones.rol === "expendedora" ? -0.7 : 0.68, 0.02,
-            opciones.rol === "expendedora" ? "#6E86A0" : "#A77659", 0.78);
+    if (opciones.rol === "expendedora") {
+        crearMaletaCabina(persona, -0.7, 0.02, "#6E86A0", 0.78);
     }
     return { persona, brazos, piernas };
 }
@@ -1780,7 +1779,7 @@ function crearPersonaTumbada(sillon, colores, peloRecogido = false) {
         crearTramoHumano(persona, [lado * 2.2, 1.04, -0.81], [lado * 2.8, 0.65, -0.35], 0.08, ropa);
         crearTramoHumano(persona, [lado * 2.8, 0.65, -0.35], [lado * 2.8, 0.62, 0.1], 0.065, piel);
     });
-    crearMaletaCabina(sillon, 0.83, 0.62, peloRecogido ? "#7D5775" : "#527A76", 0.7);
+    crearMaletaCabina(sillon, 0.93, 0.62, peloRecogido ? "#7D5775" : "#527A76", 0.7);
 }
 crearPersonaTumbada(crearSillonReclinable(5.15, -5.9, "#518D91"), {
     piel: "#B77C5D", pelo: "#3B2929", ropa: "#E6A553", pantalon: "#34485C"

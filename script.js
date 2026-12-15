@@ -1032,6 +1032,76 @@ crearMesaSkills(9.4, 4.2, "libre", 3);
 crearBloque(0.1, 3.6, 0.1, metalMesas, 5.5, 1.83, 0.05);
 crearBloque(0.1, 3.6, 0.1, metalMesas, 9.7, 1.83, 0.05);
 crearPanelTexto("SKILLS", "#171717", "#F8DA3D", 4.8, 0.68, 7.6, 3.85, 0.05, coral, 0);
+
+// Compact snack and drink machines can be placed against a free terminal wall.
+function crearMaquinaExpendedora(x, z, tipo) {
+    const grupo = new THREE.Group();
+    grupo.position.set(x, 0, z);
+    escena.add(grupo);
+    const bebidas = tipo === "bebidas";
+    const carcasa = new THREE.MeshStandardMaterial({ color: bebidas ? "#2E7998" : "#ED8B46", roughness: 0.72 });
+    const marco = new THREE.MeshStandardMaterial({ color: "#242832", roughness: 0.62 });
+    const ventana = new THREE.MeshStandardMaterial({ color: "#293A47", roughness: 0.28, metalness: 0.2 });
+    const brillo = new THREE.MeshStandardMaterial({ color: "#9DDDE8", roughness: 0.42 });
+    const bandeja = new THREE.MeshStandardMaterial({ color: "#121921", roughness: 0.83 });
+    const producto = ["#F8DA3D", "#FF643B", "#F5A7D7", "#82CBA2"].map((color) =>
+        new THREE.MeshStandardMaterial({ color, roughness: 0.68 })
+    );
+
+    function pieza(ancho, alto, fondo, material, px, py, pz, sombra = true) {
+        const objeto = new THREE.Mesh(new THREE.BoxGeometry(ancho, alto, fondo), material);
+        objeto.position.set(px, py, pz);
+        objeto.castShadow = sombra;
+        objeto.receiveShadow = true;
+        grupo.add(objeto);
+        return objeto;
+    }
+
+    pieza(1.25, 2.55, 0.8, carcasa, 0, 1.31, 0);
+    pieza(1.06, 0.31, 0.04, marco, 0, 2.35, 0.42);
+    const letrero = document.createElement("canvas");
+    letrero.width = 256;
+    letrero.height = 64;
+    const texto = letrero.getContext("2d");
+    texto.fillStyle = "#242832";
+    texto.fillRect(0, 0, 256, 64);
+    texto.fillStyle = "#FFFFFF";
+    texto.font = "bold 36px Arial, sans-serif";
+    texto.textAlign = "center";
+    texto.textBaseline = "middle";
+    texto.fillText(bebidas ? "DRINKS" : "SNACKS", 128, 34);
+    const texturaLetrero = new THREE.CanvasTexture(letrero);
+    texturaLetrero.colorSpace = THREE.SRGBColorSpace;
+    pieza(1.02, 0.24, 0.015, new THREE.MeshBasicMaterial({ map: texturaLetrero }), 0, 2.35, 0.453, false);
+    pieza(0.78, 1.58, 0.04, ventana, -0.13, 1.46, 0.43);
+    pieza(0.06, 1.45, 0.045, brillo, -0.45, 1.47, 0.46, false);
+    [0.91, 1.37, 1.83].forEach((altura, fila) => {
+        pieza(0.67, 0.035, 0.06, marco, -0.13, altura - 0.19, 0.47);
+        [-0.36, -0.13, 0.1].forEach((posicion, columna) => {
+            const color = producto[(fila + columna) % producto.length];
+            if (bebidas) {
+                pieza(0.13, 0.3, 0.1, color, posicion, altura, 0.48);
+                pieza(0.09, 0.045, 0.11, brillo, posicion, altura + 0.17, 0.48);
+            } else {
+                pieza(0.18, 0.17, 0.09, color, posicion, altura, 0.48);
+            }
+        });
+    });
+    pieza(0.2, 0.47, 0.05, marco, 0.46, 1.62, 0.43);
+    [1.73, 1.58, 1.43].forEach((altura, indice) =>
+        pieza(0.09, 0.065, 0.02, producto[indice], 0.46, altura, 0.47, false)
+    );
+    pieza(0.2, 0.045, 0.02, brillo, 0.46, 1.27, 0.47, false);
+    pieza(0.58, 0.27, 0.05, bandeja, -0.1, 0.38, 0.45);
+    pieza(0.43, 0.08, 0.055, marco, -0.1, 0.34, 0.49);
+    [-0.4, 0.4].forEach((posicion) => pieza(0.18, 0.11, 0.55, marco, posicion, 0.055, 0));
+    return grupo;
+}
+
+crearMaquinaExpendedora(5.25, -9.55, "bebidas");
+crearMaquinaExpendedora(6.7, -9.55, "snacks");
+crearMaquinaExpendedora(8.15, -9.55, "bebidas");
+crearMaquinaExpendedora(9.6, -9.55, "snacks");
 // PROJECTS y espacios reservados para tienda y café en el ala derecha.
 crearPanelTexto("PROJECTS", "#F9F4EC", "#171717", 5.7, 0.9, 14.3, 4.75, -11.45, hormigon, 0);
 [-7.0, -5.0, -3.0].forEach((z, indice) => {

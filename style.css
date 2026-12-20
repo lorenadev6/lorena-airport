@@ -1150,3 +1150,13 @@ button {
     .departures-panel { margin: 0; }
     .welcome-bubble-trigger { display: none; }
 }
+
+/* Give the shorter Spanish and English hero copy a little more room below the title. */
+@media (min-width: 1181px) {
+    html:lang(es) body:not(.has-destination) .hero-intro,
+    html:lang(es) body:not(.has-destination) .hero-hint,
+    html:lang(en) body:not(.has-destination) .hero-intro,
+    html:lang(en) body:not(.has-destination) .hero-hint {
+        transform: translateY(18px);
+    }
+}

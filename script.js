@@ -2292,7 +2292,7 @@ function mostrarDestino(destino) {
     if (primeraApertura) focoAnterior = document.activeElement;
     destinoSeleccionado = destino;
     actualizarContenidoDestino();
-    informacion.hidden = false;
+    informacion.hidden = false; informacion.querySelector(".info-window-content").scrollTop = 0;
     informacion.classList.remove("is-closing");
     document.body.classList.add("has-destination");
     panelDeparturesHTML.inert = true;

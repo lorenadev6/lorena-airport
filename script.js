@@ -2388,3 +2388,28 @@ window.addEventListener("resize", () => {
 });
 
 actualizarIdioma("de");
+
+const botonToggleDepartures = document.getElementById("toggle-departures");
+const contenidoDepartures = document.getElementById("departures-content");
+const accionesDepartures = {
+    de: { hide: "Abfahrtsanzeige einklappen", show: "Abfahrtsanzeige ausklappen" },
+    en: { hide: "Hide departures board", show: "Show departures board" },
+    es: { hide: "Ocultar panel de salidas", show: "Mostrar panel de salidas" }
+};
+
+function actualizarControlDepartures() {
+    const collapsed = panelDeparturesHTML.classList.contains("is-collapsed");
+    const label = accionesDepartures[idiomaActual][collapsed ? "show" : "hide"];
+    botonToggleDepartures.setAttribute("aria-expanded", String(!collapsed));
+    botonToggleDepartures.setAttribute("aria-label", label);
+    botonToggleDepartures.title = label;
+    botonToggleDepartures.querySelector("span").textContent = collapsed ? "\u2190" : "\u2192";
+    contenidoDepartures.inert = collapsed;
+}
+
+botonToggleDepartures.addEventListener("click", () => {
+    panelDeparturesHTML.classList.toggle("is-collapsed");
+    actualizarControlDepartures();
+});
+botonesIdioma.forEach((boton) => boton.addEventListener("click", actualizarControlDepartures));
+actualizarControlDepartures();

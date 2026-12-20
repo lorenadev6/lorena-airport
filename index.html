@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#cce6fb">
     <title>Lorena Airport | Interactive Portfolio</title>
-    <link rel="stylesheet" href="style.css?v=6f18788">
+    <link rel="stylesheet" href="style.css?v=panel-c0a1aff">
 </head>
 <body>
     <div id="escenario-3d" aria-label="Isometric airport terminal">
@@ -116,11 +116,11 @@
             </section>
 
             <aside id="departures" class="departures-panel" aria-labelledby="departures-heading">
-                <div class="departures-heading-row">
+                <div class="departures-heading-row"><button id="toggle-departures" class="departures-toggle" type="button" aria-controls="departures-content" aria-expanded="true" aria-label="Abfahrtsanzeige einklappen" title="Abfahrtsanzeige einklappen"><span aria-hidden="true">&rarr;</span></button>
                     <h2 id="departures-heading"><span aria-hidden="true">✈</span> DEPARTURES</h2>
                     <span class="departures-prompt" id="departures-prompt">FLUG AUSWÄHLEN</span>
                 </div>
-                <div class="departure-list">
+                <div id="departures-content" class="departure-list">
                     <button type="button" class="departure-row" data-destino="about">
                         <span class="flight-code">LC-001</span><span class="flight-label" data-label="about">ÜBER MICH</span><span class="flight-arrow" aria-hidden="true">↗</span>
                     </button>
@@ -142,6 +142,6 @@
         </main>
     </div>
 
-    <script type="module" src="script.js?v=fc7ce7f"></script>
+    <script type="module" src="script.js?v=panel-c0a1aff"></script>
 </body>
 </html>
